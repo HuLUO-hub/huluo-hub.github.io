@@ -127,3 +127,21 @@
 .patent-inline-partner{display:inline-flex;align-items:center;flex-wrap:wrap;gap:7px;border-left:1px solid var(--rule);padding-left:12px;color:var(--green)}
 .patent-inline-partner.collaboration{color:#506979}
 .patent-inline-org{display:inline}
+
+/* Bilingual news directly below the profile, with uncropped official imagery. */
+.news-section{padding-bottom:30px}
+.news-section .section-heading{margin-bottom:20px}
+.section-title-zh{font:400 15px/1.5 var(--sans);letter-spacing:1px;color:var(--muted);margin-left:14px}
+.news-entry{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:center;padding:23px 0;border-bottom:1px solid var(--rule)}
+.news-entry:last-child{border-bottom:0}
+.news-figure{margin:0}
+.news-figure>a{display:block;border:1px solid var(--rule);background:#fff}
+.news-figure img{display:block;width:100%;height:auto}
+.news-copy{min-width:0}
+.news-date{display:block;font-size:10px;letter-spacing:1.5px;color:var(--accent);margin-bottom:7px}
+.news-copy h3{font:500 19px/1.45 var(--sans);color:var(--green)}
+.news-copy h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.news-title-zh{font-size:13px;line-height:1.7;color:var(--ink);margin:4px 0 12px}
+.news-summary{font-size:13px;line-height:1.8;color:#536159;margin:0 0 6px}
+.news-summary-zh{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
+.news-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:3px}

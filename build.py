@@ -74,6 +74,20 @@ def collection(items, renderer, kind, label):
     count=T.get('additional_entries', '{count} additional entries').replace('{count}', str(remaining))
     return first+f'<details class="more-items" id="more-{kind}"><summary><span class="when-closed">{e(more)} <span aria-hidden="true">↗</span></span><span class="when-open">{e(less)} <span aria-hidden="true">−</span></span><span class="more-count">{e(count)}</span></summary><ol class="{kind}-list" start="{limit+1}">'+''.join(renderer(x) for x in items[limit:])+'</ol></details>'
 
+def news_item(item):
+    image=f'<img src="{e(item["image"],quote=True)}" alt="{e(item["image_alt"],quote=True)}" loading="lazy">'
+    visual=f'<figure class="news-figure">{link(item["url"],image)}</figure>'
+    title=link(item['url'],e(item['title']))
+    actions=link(item['url'],'Read news · 阅读原文 ↗','text-link')
+    if item.get('source_url'):
+        actions+=' '+link(item['source_url'],e(item['source_label'])+' ↗','text-link')
+    return f'''<article class="news-entry" data-news="{e(item['id'],quote=True)}">{visual}<div class="news-copy"><time class="news-date" datetime="{e(item['date'],quote=True)}">{e(item['date_label'])}</time><h3>{title}</h3><p class="news-title-zh" lang="zh-CN">{e(item['title_zh'])}</p><p class="news-summary">{e(item['summary'])}</p><p class="news-summary-zh" lang="zh-CN">{e(item['summary_zh'])}</p><div class="news-actions">{actions}</div></div></article>'''
+
+news=''
+if D.get('news'):
+    news_heading=section_head('01','RECENT UPDATES','News <span class="section-title-zh" lang="zh-CN">新闻</span>')
+    news=f'<section class="cv-section news-section" id="news" aria-label="News 新闻">{news_heading}<div class="news-list">'+''.join(news_item(item) for item in D['news'])+'</div></section>'
+
 bio=''.join(f'<p class="hero-bio">{intro_text(p)}</p>' for p in D['intro_paragraphs'])
 wechat=f'<details class="wechat"><summary aria-label="Show WeChat QR code">WeChat <span aria-hidden="true">+</span></summary><div class="wechat-card"><img class="wechat-qr" src="{e(D.get("wechat_qr", "assets/wechat-qr.png"),quote=True)}" alt="WeChat QR code for {e(D["name"],quote=True)}" width="220" height="220"><span>Scan to connect on WeChat</span></div></details>'
 hero=f'''<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> {e(P["research_tagline"])}</p><h1>{e(D['name'])}</h1><p class="affiliation">{e(P["role"])} · {e(P["affiliation"])} <span lang="zh-CN">{e(P["affiliation_zh"])}</span></p>{bio}<div class="contact-links">{link('mailto:'+D['email'],e(D['email'])+' ↗')}{link(D['scholar'],'Google Scholar ↗')}{link(D['github'],'GitHub ↗')}{wechat}</div></div><figure class="portrait"><div class="portrait-frame"><img src="{e(P["portrait"],quote=True)}" alt="{e(P["portrait_alt"],quote=True)}" width="300" height="375"></div></figure></section>'''
@@ -112,7 +126,7 @@ patent_list='<ol class="patent-compact-list" aria-label="Patent list">'+''.join(
 patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">{e(T["patents_intro"])} <span class="collection-total">{len(D["patents"])} entries</span></p>{patent_list}</section>'
 awards=f'<section class="cv-section" id="awards">{section_head("04",e(T["awards_label"]),e(T["awards"]))}{collection(D["awards"],lambda x:f"<li>{e(x)}</li>","award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=patents-unified-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=news-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:

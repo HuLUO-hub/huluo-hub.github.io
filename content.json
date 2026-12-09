@@ -1079,13 +1079,13 @@
       "partnerships": []
     },
     {
-  "title": "A Contact Force Measurement and Condition Monitoring Method, Apparatus, Device, and Medium for Multidimensional Force Plates",
-  "inventors": "Chen Wen-Ming, Luo Hu",
-  "number": "2026117762058",
-  "status": "Filed",
-  "inventor_rank": 2,
-  "summary": "This invention concerns contact force measurement and condition monitoring for multidimensional force plates. It complements my research on distributed force sensing and reliable visuotactile measurement systems.",
-  "partnerships": []
+      "title": "A Contact Force Measurement and Condition Monitoring Method, Apparatus, Device, and Medium for Multidimensional Force Plates",
+      "inventors": "Chen Wen-Ming, Luo Hu",
+      "number": "2026117762058",
+      "status": "Filed",
+      "inventor_rank": 2,
+      "summary": "This invention concerns contact force measurement and condition monitoring for multidimensional force plates. It complements my research on distributed force sensing and reliable visuotactile measurement systems.",
+      "partnerships": []
     },
     {
       "title": "A Gait Analysis Method, Related Apparatus, and Computer Storage Medium",
@@ -1157,17 +1157,17 @@
       ]
     }
   ],
-"awards": [
-  "Silver Medal, International Exhibition of Inventions of Geneva, Geneva, Switzerland, Apr. 2026.",
-  "Best Student Oral Presentation Award, The 12th WACBE World Congress on Bioengineering, Changzhou, China, Jul. 2026.",
-  "Outstanding Paper Award, The 14th National Conference on Biomechanics, Changchun, China, Aug. 2024.",
-  "Li Ning Sportswear Innovation Award, The 1st World Congress on Sports Science and Technology (WCSST2025), The Hong Kong Polytechnic University, Hong Kong, China, Dec. 2025.",
-  "Silver Medal, The 6th China (Shanghai) International Exhibition of Inventions, Shanghai, China, Jun. 2023.",
-  "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.",
-  "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, China, Jul. 2024.",
-  "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.",
-  "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023."
-],
+  "awards": [
+    "Silver Medal, International Exhibition of Inventions of Geneva, Geneva, Switzerland, Apr. 2026.",
+    "Best Student Oral Presentation Award, The 12th WACBE World Congress on Bioengineering, Changzhou, China, Jul. 2026.",
+    "Outstanding Paper Award, The 14th National Conference on Biomechanics, Changchun, China, Aug. 2024.",
+    "Li Ning Sportswear Innovation Award, The 1st World Congress on Sports Science and Technology (WCSST2025), The Hong Kong Polytechnic University, Hong Kong, China, Dec. 2025.",
+    "Silver Medal, The 6th China (Shanghai) International Exhibition of Inventions, Shanghai, China, Jun. 2023.",
+    "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.",
+    "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, China, Jul. 2024.",
+    "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.",
+    "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023."
+  ],
   "publication_order": [
     1,
     3,
@@ -1311,5 +1311,35 @@
     ],
     "note": "Copy a preset array into publication_order to activate it. New options are data only; UI support requires frontend integration."
   },
-  "wechat_qr": "assets/wechat_qr.jpg"
+  "wechat_qr": "assets/wechat_qr.jpg",
+  "news": [
+    {
+      "id": "n0-foundation",
+      "date": "2026-07",
+      "date_label": "JUL 2026",
+      "title": "NeoteAI and Fudan University release N₀-Foundation",
+      "title_zh": "上海新智联合复旦大学发布 N₀-Foundation",
+      "summary": "A tactile foundation for embodied manipulation, bringing together visuotactile hardware, large-scale interaction data, transferable force representations, and real-world and simulation benchmarks.",
+      "summary_zh": "融合视触觉硬件、大规模交互数据、可迁移力觉表征及真机与仿真评测，为机器人精细操作构建统一触觉基础。",
+      "url": "https://mp.weixin.qq.com/s/LEr1u1lLhjKltbpYRu5RyA",
+      "image": "assets/news/n0-foundation.webp",
+      "image_alt": "N₀-Foundation overview: TacUMI tactile hardware, NeoData, NeoReal and NeoSim.",
+      "source_url": "https://research.neoteai.com/n0-foundation/",
+      "source_label": "Project"
+    },
+    {
+      "id": "waic-2025",
+      "date": "2025-07",
+      "date_label": "JUL 2025",
+      "title": "WAIC 2025 · Tactile sensing for robotic manipulation",
+      "title_zh": "WAIC 2025｜视触觉传感器亮相世界人工智能大会",
+      "summary": "NeoteAI and Fudan University showcased adaptive visuotactile sensors for robotic manipulation, demonstrating gentle handling of fragile objects.",
+      "summary_zh": "新智具身与复旦大学展示自适应视触觉传感器，通过易损物品抓取演示，呈现触觉感知在机器人精细操作中的应用。",
+      "url": "https://mp.weixin.qq.com/s/sJc0S1wBGQFor29Jdd8FDA",
+      "image": "assets/news/waic-2025.png",
+      "image_alt": "NeoteAI and Fudan University tactile robotics exhibition booth at WAIC 2025.",
+      "source_url": "https://neoteai.com/news/22.html",
+      "source_label": "Company report"
+    }
+  ]
 }
