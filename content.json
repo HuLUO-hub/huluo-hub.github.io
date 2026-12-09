@@ -8,21 +8,21 @@
   "wechat": "18995477896",
   "profile": {
     "page_title": "Hu Luo | Academic Homepage",
-    "page_description": "Hu Luo, a postdoctoral researcher at the School of Advanced Manufacturing and Robotics, Peking University, with research interests in tactile sensing, robot interaction, and tactile-based humanoid control.",
+    "page_description": "Hu Luo, a postdoctoral researcher at Peking University, with interests in tactile intelligence, robotic manipulation, and rehabilitation and assistive systems.",
     "top_label": "ACADEMIC PROFILE · 学术主页",
-    "research_tagline": "TACTILE SENSING · ROBOT INTERACTION · HUMANOID CONTROL",
+    "research_tagline": "TACTILE PERCEPTION · EMBODIED INTELLIGENCE · BIOMECHANICS",
     "role": "Postdoctoral Researcher",
     "affiliation": "Peking University",
     "affiliation_zh": "北京大学",
     "portrait": "assets/phpto.png",
     "portrait_alt": "Portrait of Hu Luo",
-    "research_tagline_zh": "触觉感知 · 机器人交互 · 人形机器人控制",
+    "research_tagline_zh": "触觉感知 · 具身智能 · 生物力学",
     "role_zh": "博士后研究员"
   },
   "intro_paragraphs": [
-    "I am a postdoctoral researcher in the **School of Advanced Manufacturing and Robotics at Peking University**. I trained in Biomedical Engineering at **Fudan University** (Ph.D.) and **Xi’an Jiaotong University** (bachelor’s degree). My future research will focus on **tactile sensing, robot interaction, and tactile-based humanoid control**.",
-    "My previous research spans innovative sensor design, multidimensional force sensing and interaction, calibration, and validation, with applications in **robotic manipulation, wearable sensing, and gait biomechanics**. I co-founded **NeoteAI (Shanghai Xinzhi Embodied Intelligence Technology Co., Ltd.)** to bring tactile technologies into industrial use, and founded **Medical and Engineering Innovators**, a student academic organization spanning multiple universities. With **ANTA Group**, I work on the detection and assessment of multidimensional plantar forces during movement.",
-    "I am interested in **tactile perception and artificial intelligence**, including multidimensional force sensing, robotic manipulation, humanoid robots, and rehabilitation and assistive systems."
+    "I am a **postdoctoral researcher at Peking University (postdoctoral advisor: Qining Wang)**. My doctoral and undergraduate studies were at **Fudan University (Ph.D. advisor: Wen-Ming Chen)** and **Xi’an Jiaotong University**, respectively, both in Biomedical Engineering.",
+    "My previous research covers vision-based tactile sensor design, calibration, and deployment validation, as well as **robotic manipulation, wearable gait sensing, and movement biomechanics**. I co-founded **NeoteAI (Shanghai Xinzhi Embodied Intelligence Technology Co., Ltd.)** to bring tactile technologies into industrial use, and founded **Medical and Engineering Innovators**, a student academic organization spanning multiple universities. With **ANTA Group**, I develop and validate equipment for measuring multidimensional plantar forces during movement.",
+    "My current interests are **tactile intelligence**, robotic manipulation, and rehabilitation and assistive systems."
   ],
   "section_titles": {
     "education": "Education",
@@ -1441,9 +1441,9 @@
     }
   ],
   "intro_paragraphs_zh": [
-    "现任**北京大学先进制造与机器人学院博士后研究员**。博士、本科分别就读于**复旦大学**和**西安交通大学**，专业均为生物医学工程。未来主要研究**触觉感知、机器人交互与基于触觉的人形机器人控制**。",
-    "既往研究涵盖传感器创新设计、多维力感知与交互、标定与验证，面向**机器人操作、可穿戴感知和步态生物力学**。参与创立**上海新智具身智能科技有限公司**，推动触觉技术产业化落地；创办跨高校学生学术组织**医工学人**，并与**安踏集团**开展运动过程中足底多维力的检测与评估合作。",
-    "关注**触觉感知与人工智能**，包括多维力感知、机器人操作、人形机器人，以及康复与辅助系统。"
+    "现任**北京大学博士后研究员（合作导师：王启宁）**。博士、本科分别就读于**复旦大学（博士生导师：Wen-Ming Chen, 陈文明）**和**西安交通大学**，专业均为生物医学工程。",
+    "既往研究涵盖视触觉传感器设计、标定与部署验证、**机器人操作、可穿戴步态感知和运动生物力学**。参与创立**上海新智具身智能科技有限公司**，推动触觉技术产业化落地；创办跨高校学生学术组织**医工学人**，并与**安踏集团**开展运动过程中足底多维力的检测装备开发与验证。",
+    "目前关注**触觉智能**、机器人操作、以及康复与辅助系统。"
   ],
   "publication_status_zh": {
     "Published": "已发表",
