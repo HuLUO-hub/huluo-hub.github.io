@@ -32,24 +32,24 @@
     "background_more": "More about education, employment & experience",
     "background_less": "Hide details",
     "publications": "Publications",
-    "publications_label": "ACADEMIC OUTPUT · 学术成果",
+    "publications_label": "ACADEMIC OUTPUT",
     "publications_intro": "Research in tactile sensing, robotics, and biomechanics.",
     "patents": "Patents",
-    "patents_label": "INVENTIONS · 技术发明",
-    "patents_intro": "Sensing hardware, force estimation, and practical deployment.",
+    "patents_label": "INVENTIONS",
+    "patents_intro": "Sensor hardware, force estimation, and practical deployment.",
     "awards": "Awards",
     "awards_label": "RECOGNITION · 荣誉",
-    "publications_more": "More publications · 更多论文与稿件",
+    "publications_more": "More publications & manuscripts · 更多论文与稿件",
     "patents_more": "More patents",
     "awards_more": "More awards · 更多奖励",
     "show_fewer": "Show fewer · 收起",
     "additional_entries": "{count} more · 另 {count} 项",
     "employment": "Employment",
     "employment_zh": "任职经历",
-    "publications_zh": "论文与稿件",
-    "publications_intro_zh": "视触觉感知、机器人与生物力学研究",
+    "publications_zh": "论文",
+    "publications_intro_zh": "",
     "patents_zh": "专利",
-    "patents_intro_zh": "传感硬件、力估计与技术应用",
+    "patents_intro_zh": "",
     "awards_zh": "奖励与荣誉"
   },
   "display": {
@@ -87,7 +87,7 @@
     {
       "period": "2025.07 — Present",
       "institution": "NeoteAI",
-      "role": "Co-founder & Technical Consultant, Haptics Division",
+      "role": "Co-founder & Technical Advisor, Tactile Modules Division",
       "department": "Tactile sensing & embodied intelligence",
       "detail": "Led the end-to-end development and commercialization of tactile sensing modules for robotic hands, including two-fingered and five-fingered configurations.",
       "institution_zh": "上海新智具身智能科技有限公司",
@@ -95,12 +95,12 @@
       "logo_kind": "word-logo",
       "url": "https://neoteai.com/",
       "intro": "NeoteAI develops tactile sensing hardware and embodied intelligence technologies for robotic manipulation.",
-      "role_zh": "联合创始人、触觉事业部技术顾问"
+      "role_zh": "联合创始人、触觉模组部技术顾问"
     },
     {
       "period": "2022.03 — Present",
       "institution": "Medical and Engineering Innovators",
-      "role": "Founder & President",
+      "role": "Founder & Chair",
       "department": "Medical–engineering exchange & public-interest science communication",
       "detail": "Founded the organization and led its development as a platform for sharing emerging knowledge, research insights and technology trends in MedTech.",
       "institution_zh": "医工学人 · 平湖市医工学人科技推广院",
@@ -108,7 +108,7 @@
       "logo_kind": "word-logo",
       "url": "https://yigongxueren.com/",
       "intro": "A nonprofit academic organization connecting students, clinicians, researchers and industry professionals across medicine and engineering.",
-      "role_zh": "创始人、负责人"
+      "role_zh": "创始人、理事长"
     }
   ],
   "publications": [

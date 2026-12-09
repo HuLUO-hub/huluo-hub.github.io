@@ -1,6 +1,6 @@
 # Hu Luo 个人学术主页
 
-适用于 `huluo-hub.github.io` 的单页学术 CV 网站。保留暖白与深绿配色，采用固定桌面版式，无菜单栏、手机专用布局和 CV 下载入口。排列顺序：个人介绍（融合研究兴趣）→ News（新闻）→ 教育、任职与工作经历 → 论文与稿件 → 专利 → 奖励。个人简介、学位／职位、论文与专利题名及状态、奖励均提供中英文；五个机构均保留标志，具体素材出处见来源说明。
+适用于 `huluo-hub.github.io` 的单页学术 CV 网站。保留暖白与深绿配色，采用固定桌面版式，无菜单栏、手机专用布局和 CV 下载入口。排列顺序：个人介绍（融合研究兴趣）→ News（新闻）→ 教育、任职与工作经历 → 论文与稿件 → 专利 → 奖励。个人简介、学位／职位、新闻与奖励保留中英文；论文条目全英文，专利仅题名中英并列，其余条目信息用英文；五个机构均保留标志，具体素材出处见来源说明。
 
 教育与经历区上方为横向 Employment，突出北京大学当前博士后任职，展示学校、职位、学院和起始月份；下方为 Education 与 Experience 左右两栏，显示机构、学位／职位及精确到月份的时间。此区域不再显示 Details 展开入口或长篇说明。复旦使用蓝色矢量校徽，西交使用红色透明底校徽，具体素材来源见 `ASSET_SOURCES.md`。
 
@@ -57,7 +57,7 @@ python -m http.server 8000 --directory site
 
 替换图片时可使用 SVG、PNG 或 JPG。若换成论文原图，请同步将 `build.py` 中的图注 Research schematic 改为准确的图片说明，并更新素材来源。
 
-专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区使用一个完整的连续编号列表，不设分类标题、前 5 条重点展示、More 折叠或长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目优先排列，其余随后，内部均沿用数据中的顺序，每条专利只展示一次；`collaboration` 不视为已转化。合作单位以 `Commercialized · English name (中文名)` 或 `Collaboration · English name (中文名)` 显示，使用 `patent_organizations` 中的 `name` 和 `name_zh`，不展示公司图标。
+专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区使用一个完整的连续编号列表，不设分类标题、前 5 条重点展示、More 折叠或长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目优先排列，其余随后，内部均沿用数据中的顺序，每条专利只展示一次；`collaboration` 不视为已转化。合作单位以 `Commercialized · English name` 或 `Collaboration · English name` 显示，使用 `patent_organizations` 中的 `name`，不展示公司图标。
 
 ## 内容来源与待补充项
 
@@ -88,8 +88,9 @@ GitHub Pages 工作流已配置，但尚未在远程仓库运行。网站没有�
 
 - `intro_paragraphs` / `intro_paragraphs_zh`：英文简介与对应中文，按段配对显示。
 - 教育与经历的 `role_zh`：中文学位或职位；日期统一精确到月份，`Present` 显示为 `Present 至今`。
-- 论文与专利的 `title_zh`：中文阅读译文；论文还可填写 `summary_zh`、`expertise_zh` 和 `image_caption_zh`。
-- `publication_status_zh` 与 `patent_status_zh` 分别管理状态译文；专利的 Published 对应“已公开”，论文的 Published 对应“已发表”。大修与审稿状态按原始记录分别展示。
+- 论文区标题为 Publications / 论文，先展示原来的 5 条代表作，展开入口保留“更多论文与稿件”。论文条目的题名、作者标记、状态、介绍、关键词、图注与链接全部使用英文，不渲染中文翻译。
+- 专利仅 `title_zh` 与英文题名并列；状态、转化／合作标签、公司名称和申请号说明全部用英文。Published、Granted、Filed、Commercialized 与 Collaboration 分别保留原有含义。
+- 数据中既有的论文中文字段、状态译文字典和公司中文名作为历史编辑资料保留，当前页面不渲染这些译文。
 - `awards_zh` 以原英文奖励条目为键，保存中文译文，不改变原奖励记录及排序。
 - 中文题名和奖励译文基于本网站已有英文记录整理，供双语阅读；不作为官方中文名称或新的书目／专利状态核验。作者、编号、原文链接、年份及成果顺序保持原记录。
 - Employment 保持置顶横排，Education 与 Experience 保持下方双栏；经历区没有 Details。组织标识为靠左叠放的半透明底图，高度 36px、宽度按比例；学校校徽为 36 × 36px。
