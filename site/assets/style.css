@@ -115,7 +115,7 @@
 
 
 /* One compact patent list, aligned with the Awards section. */
-.patent-compact-list{list-style:none;padding:0;margin:0 0 0 46px;counter-reset:patents}
+.patent-compact-list{list-style:none;padding:0;margin:0 0 0 46px;counter-reset:patents var(--list-start,0)}
 .patent-list-entry{position:relative;padding:16px 0 16px 43px;border-bottom:1px solid var(--rule)}
 .patent-list-entry:last-child{border-bottom:0}
 .patent-list-entry::before{counter-increment:patents;content:counter(patents,decimal-leading-zero);position:absolute;left:0;top:19px;font:17px var(--serif);color:var(--accent)}
@@ -256,7 +256,7 @@
 #patents{--chapter:#536c7b;--wash:#eaf0f3;--edge:#cbd8e0}
 #awards{--chapter:#87683f;--wash:#f3eddf;--edge:#dfd4bc}
 :is(#publications,#patents,#awards){border:1px solid #dfe3db;border-radius:8px;background:#fffefa;padding:0 25px 22px;margin-top:40px;overflow:hidden}
-:is(#publications,#patents,#awards) .section-heading{gap:18px;background:var(--wash);border-left:4px solid var(--chapter);padding:23px 25px 25px;margin:0 -25px 21px}
+:is(#publications,#patents,#awards) .section-heading{gap:18px;background:var(--wash);border-left:4px solid var(--chapter);padding:23px 25px 25px;margin:0 -25px 0}
 :is(#publications,#patents,#awards) .section-heading .eyebrow{color:var(--chapter);font-size:9px;letter-spacing:2px;margin-bottom:8px}
 :is(#publications,#patents,#awards) .section-heading h2{font-size:41px;color:var(--chapter);letter-spacing:-.75px}
 :is(#publications,#patents,#awards) .section-title-zh{color:var(--chapter);opacity:.8;margin-left:18px}
@@ -274,3 +274,6 @@
 .news-section{border-top:0;padding-top:0}
 .news-banner{width:min(100%,var(--intro-measure));height:34px;display:flex;align-items:center;padding:0 28px 0 18px;margin:0 0 7px;background:#e53935;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
 .news-banner h2{font:400 24px/1 var(--serif);color:#fff;letter-spacing:0}
+
+/* Patent expansion mirrors the publication control, without count badges. */
+#patents .more-items>summary{margin-left:0;margin-right:0;border-radius:3px;background:var(--wash);border-color:var(--edge)}

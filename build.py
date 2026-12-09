@@ -22,11 +22,8 @@ def bilingual_label(text,translation=''):
     return e(text)+(f' {zh_span(translation,"label-zh")}' if translation else '')
 def period_text(text):
     return e(text).replace('Present','Present '+zh_span('至今','period-zh'))
-def section_head(label,title,title_zh=''):
-    chinese=zh_span(title_zh,'section-title-zh')
-    return f'<div class="section-heading"><div><p class="eyebrow">{label}</p><h2>{title}{chinese}</h2></div></div>'
-def section_intro(kind,count):
-    return f'<div class="section-intro"><div>{e(T[kind+"_intro"])}{zh_span(T.get(kind+"_intro_zh",""),"section-intro-zh")}</div><span class="collection-total">{count} entries</span></div>'
+def section_head(title):
+    return f'<div class="section-heading"><h2>{e(title)}</h2></div>'
 def institution(x):
     logo=f'<img src="{e(x["logo"])}" alt="{e(x["institution"])} logo" class="{e(x["logo_kind"])}">'
     if x['logo'].endswith('.svg'):
@@ -95,13 +92,16 @@ def publication(p):
 def collection(items, renderer, kind, label):
     limit=D.get('display', {}).get(kind+'s_initial_items', LIMIT)
     assert isinstance(limit, int) and not isinstance(limit, bool) and limit > 0, kind+'s_initial_items must be a positive integer.'
-    first=f'<ol class="{kind}-list">'+''.join(renderer(x) for x in items[:limit])+'</ol>'
+    def list_markup(entries, start=1):
+        classes=kind+'-list'+(' patent-compact-list' if kind=='patent' else '')
+        attributes=f' start="{start}"' if start>1 else ''
+        if kind=='patent': attributes+=f' style="--list-start:{start-1}"'
+        return f'<ol class="{classes}"{attributes}>'+''.join(renderer(x) for x in entries)+'</ol>'
+    first=list_markup(items[:limit])
     if len(items)<=limit: return first
-    remaining=len(items)-limit
     more=T.get(kind+'s_more', 'More '+label)
     less=T.get('show_fewer', 'Show fewer')
-    count=(('{count} more' if kind=='publication' else T.get('additional_entries', '{count} additional entries')).replace('{count}', str(remaining)))
-    return first+f'<details class="more-items" id="more-{kind}"><summary><span class="when-closed">{e(more)} <span aria-hidden="true">↗</span></span><span class="when-open">{e(less)} <span aria-hidden="true">−</span></span><span class="more-count">{e(count)}</span></summary><ol class="{kind}-list" start="{limit+1}">'+''.join(renderer(x) for x in items[limit:])+'</ol></details>'
+    return first+f'<details class="more-items" id="more-{kind}"><summary><span class="when-closed">{e(more)} <span aria-hidden="true">↗</span></span><span class="when-open">{e(less)} <span aria-hidden="true">−</span></span></summary>'+list_markup(items[limit:],limit+1)+'</details>'
 
 def news_item(item):
     image=f'<img src="{e(item["image"],quote=True)}" alt="{e(item["image_alt"],quote=True)}" loading="lazy">'
@@ -136,7 +136,7 @@ by_id={p['id']:p for p in D['publications']}
 assert len(by_id)==len(D['publications']), 'Publication IDs must be unique.'
 assert len(D['publication_order'])==len(by_id) and set(D['publication_order'])==set(by_id), 'publication_order must contain every publication ID exactly once.'
 ordered=[by_id[i] for i in D['publication_order']]
-publications=f'''<section class="cv-section" id="publications">{section_head(e(T['publications_label']),e(T['publications']),T.get('publications_zh',''))}{section_intro('publications',len(ordered))}{collection(ordered,publication,'publication','publications & manuscripts')}</section>'''
+publications=f'''<section class="cv-section" id="publications">{section_head(T['publications'])}{collection(ordered,publication,'publication','publications & manuscripts')}</section>'''
 
 def patent_partners(p):
     catalog=D.get('patent_organizations', {})
@@ -165,13 +165,13 @@ def patent(p):
 
 # Stable ordering keeps commercialized inventions first within one continuous list.
 patent_order=sorted(D['patents'],key=lambda p:not any(x['type']=='commercialized' for x in p.get('partnerships',[])))
-patent_list='<ol class="patent-compact-list" aria-label="Patent list">'+''.join(patent(p) for p in patent_order)+'</ol>'
-patents=f'<section class="cv-section" id="patents">{section_head(e(T["patents_label"]),e(T["patents"]),T.get("patents_zh",""))}{section_intro("patents",len(D["patents"]))}{patent_list}</section>'
+patent_list=collection(patent_order,patent,'patent','patents')
+patents=f'<section class="cv-section" id="patents">{section_head(T["patents"])}{patent_list}</section>'
 def award(text):
     return f'<li><span class="award-en">{e(text)}</span>{zh_span(D.get("awards_zh",{}).get(text,""),"award-zh")}</li>'
-awards=f'<section class="cv-section" id="awards">{section_head(e(T["awards_label"]),e(T["awards"]),T.get("awards_zh",""))}{collection(D["awards"],award,"award","awards")}</section>'
+awards=f'<section class="cv-section" id="awards">{section_head(T["awards"])}{collection(D["awards"],award,"award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=news-aligned-20261209"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated / 更新 {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=compact-sections-20261209"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated / 更新 {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:

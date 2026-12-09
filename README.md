@@ -6,7 +6,7 @@
 
 ## 先预览
 
-直接用浏览器打开 `site/index.html`。全部内容和图片均使用本地文件，无需安装依赖。点击 WeChat 展示微信号；论文按配置先显示 5 条，点击 More 展开全部；专利全部以紧凑列表显示，已转化专利优先排列，所有专利连续编号、不设分类标题。旧版分页面地址会自动跳转到主页相应位置。
+直接用浏览器打开 `site/index.html`。全部内容和图片均使用本地文件，无需安装依赖。点击 WeChat 展示微信号；论文按配置先显示 5 条，点击 More 展开全部；专利也先显示 5 条，点击 More patents 展开其余条目；已转化专利优先排列，所有专利连续编号、不设分类标题。旧版分页面地址会自动跳转到主页相应位置。
 
 如需本地服务器，可在本文件所在目录运行：
 
@@ -51,13 +51,13 @@ python -m http.server 8000 --directory site
 
 个人介绍在 `intro_paragraphs` 中，每个字符串是一段，可以直接换成自己的英文介绍。`wechat` 是点击展开的微信号。
 
-论文记录的 `status` 可使用 `Published`、`Major revision`、`Under review` 或 `Submitted`。每条记录独立显示其状态，不把在审论文显示为已发表。年份不详时保持 `null`。`publication_order` 决定展示顺序，必须包含每条论文的 ID 且不重复；前 10 条为默认显示内容，其余折叠在 More 中。
+论文记录的 `status` 可使用 `Published`、`Major revision`、`Under review` 或 `Submitted`。每条记录独立显示其状态，不把在审论文显示为已发表。年份不详时保持 `null`。`publication_order` 决定展示顺序，必须包含每条论文的 ID 且不重复；前 5 条为默认显示内容，其余折叠在 More 中。
 
 `authors`、`display_venue`、`summary`、`expertise` 分别控制作者、期刊信息、介绍和能力关键词。三篇代表性期刊论文由 `image` 指向图片，并用 `image_alt` 提供文字说明；`selected` 标明这里选定的一作代表作。关键在审一作论文使用 `key_manuscript: true`，显示标题、投稿期刊、状态和一段介绍。`doi` 只填写 DOI 本身；无 DOI 的两篇会议论文使用 `url` 跳转作者公开的 arXiv 原文。
 
 替换图片时可使用 SVG、PNG 或 JPG。若换成论文原图，请同步将 `build.py` 中的图注 Research schematic 改为准确的图片说明，并更新素材来源。
 
-专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区使用一个完整的连续编号列表，不设分类标题、前 5 条重点展示、More 折叠或长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目优先排列，其余随后，内部均沿用数据中的顺序，每条专利只展示一次；`collaboration` 不视为已转化。合作单位以 `Commercialized · English name (中文全称)` 或 `Collaboration · English name (中文全称)` 显示，使用 `patent_organizations` 中的 `name` 和 `name_zh`，不展示公司图标。
+专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区使用连续编号列表，默认显示前 5 条，其余通过 More patents 展开；不设分类标题或长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目优先排列，其余随后，内部均沿用数据中的顺序，每条专利只展示一次；`collaboration` 不视为已转化。合作单位以 `Commercialized · English name (中文全称)` 或 `Collaboration · English name (中文全称)` 显示，使用 `patent_organizations` 中的 `name` 和 `name_zh`，不展示公司图标。
 
 ## 内容来源与待补充项
 
@@ -76,7 +76,7 @@ python -m http.server 8000 --directory site
 
 ## 验证范围
 
-新版检查内容数量、原文链接、机构标志、单页顺序、本地资源引用、微信号和 More 的展开与收起。论文折叠区使用原生 HTML，可用键盘操作，也不依赖 JavaScript；专利列表全量展开。奖励不足 10 条时全部显示，新增超过 10 条后同样出现 More。
+新版检查内容数量、原文链接、机构标志、单页顺序、本地资源引用、微信号和 More 的展开与收起。论文折叠区使用原生 HTML，可用键盘操作，也不依赖 JavaScript；专利默认显示前 5 条，展开后续接编号 06。奖励不足 10 条时全部显示，新增超过 10 条后同样出现 More。
 
 GitHub Pages 工作流已配置，但尚未在远程仓库运行。网站没有部署完成的声明；正式发布后需要检查一次线上页面和 HTTPS。
 
@@ -88,7 +88,7 @@ GitHub Pages 工作流已配置，但尚未在远程仓库运行。网站没有�
 
 - `intro_paragraphs` / `intro_paragraphs_zh`：英文简介与对应中文，按段配对显示。
 - 教育与经历的 `role_zh`：中文学位或职位；日期统一精确到月份，`Present` 显示为 `Present 至今`。
-- 论文区标题为 Publications / 论文，先展示原来的 5 条代表作，展开入口保留“更多论文与稿件”。论文条目的题名、作者标记、状态、介绍、关键词、图注与链接全部使用英文，不渲染中文翻译。
+- 论文区标题为 Publications，先展示原来的 5 条代表作，展开入口保留“更多论文与稿件”。论文条目的题名、作者标记、状态、介绍、关键词、图注与链接全部使用英文，不渲染中文翻译。
 - 专利 `title_zh` 与英文题名并列；合作单位英文名后附括号内中文名称；状态、转化／合作标签和申请号说明全部用英文。Published、Granted、Filed、Commercialized 与 Collaboration 分别保留原有含义。
 - 数据中既有的论文中文字段和状态译文字典作为历史编辑资料保留，当前页面不渲染这些译文。
 - `awards_zh` 以原英文奖励条目为键，保存中文译文，不改变原奖励记录及排序。
@@ -101,3 +101,8 @@ GitHub Pages 工作流已配置，但尚未在远程仓库运行。网站没有�
 论文采用浅绿、专利采用蓝灰、奖励采用砂金的栏目标题区，配合细边框与留白。News、Publications、Patents、Awards 的标题均不显示章节序号；专利和奖励条目内部的编号继续保留。内容、栏目顺序、展开功能与机构 Logo 尺寸保持既定设置。
 
 News 使用 34px 高的正红色燕尾条带（#e53935），仅显示 News。条带与顶部简介文字共用 `--intro-measure`（当前为 745px），使右边界对齐。
+
+
+## 成果栏目标题与折叠展示
+
+Publications、Patents、Awards 仅显示英文栏目名，不显示副标题、中文栏目名、栏目说明或总数量；展开入口同样不显示数量。论文与专利默认各显示 5 条，点击后显示全部，再次点击收起。专利保持已转化条目优先的顺序，折叠前后连续编号。条目中的既定中英文信息继续保留。
