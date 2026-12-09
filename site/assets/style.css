@@ -277,3 +277,137 @@
 
 /* Patent expansion mirrors the publication control, without count badges. */
 #patents .more-items>summary{margin-left:0;margin-right:0;border-radius:3px;background:var(--wash);border-color:var(--edge)}
+
+/* Adapt the existing editorial layout to tablets without changing the desktop. */
+@media screen and (max-width:1199px){
+  body{min-width:0;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  .page-top,main,footer{width:calc(100% - 64px);max-width:1080px}
+  .hero{grid-template-columns:minmax(0,1fr) 160px;gap:36px}
+  .hero-copy{min-width:0}
+  .background-columns{gap:28px}
+  .compact-role-row{grid-template-columns:minmax(0,1fr);gap:4px}
+  .employment-entry{grid-template-columns:36px minmax(155px,.8fr) minmax(0,1.2fr);gap:12px 20px}
+  .employment-entry>.period{grid-column:2 / -1}
+  .news-entry{grid-template-columns:minmax(180px,30%) minmax(0,1fr);gap:24px}
+  #publications .publication{grid-template-columns:220px minmax(0,1fr);column-gap:24px}
+  .paper-actions{flex-wrap:wrap}
+}
+
+/* Phone layout: readable copy, complete figures, and generous touch controls. */
+@media screen and (max-width:700px){
+  html{scroll-padding-top:20px}
+  .page-top,main,footer{width:calc(100% - 40px)}
+  .page-top{padding:20px 0 16px;font-size:9px;letter-spacing:1px;gap:12px}
+  .page-top span:last-child{text-align:right}
+  .hero{grid-template-columns:minmax(0,1fr) 92px;gap:0 18px;padding:28px 0 34px}
+  .hero-copy{display:contents}
+  .hero .eyebrow{grid-column:1 / -1;grid-row:1;font-size:9.5px;letter-spacing:1.3px;line-height:1.8;margin-bottom:22px}
+  .research-tagline-zh{font-size:11px;margin-top:5px}
+  .hero h1{grid-column:1;grid-row:2;font-size:46px;letter-spacing:-1px;margin-bottom:9px}
+  .hero .affiliation{grid-column:1;grid-row:3;font-size:14px;line-height:1.65;margin:0}
+  .affiliation .affiliation-zh{font-size:12.5px;letter-spacing:0;margin-top:5px}
+  .portrait{grid-column:2;grid-row:2 / 4;align-self:start;padding:0;width:92px}
+  .portrait-frame{padding:5px}
+  .bio-pair{grid-column:1 / -1;margin-top:24px}
+  .bio-pair+.bio-pair{margin-top:19px}
+  .hero-bio{font-size:15px;line-height:1.8}
+  .hero-bio-zh{font-size:14px;line-height:1.85;margin-top:9px}
+  .contact-links{grid-column:1 / -1;position:relative;font-size:12px;gap:4px 20px;margin-top:20px}
+  .contact-links>a,.wechat summary{display:inline-flex;align-items:center;min-height:44px}
+  .wechat{position:static}
+  .wechat-card{top:calc(100% + 8px);left:0;right:auto;max-width:100%;z-index:10}
+
+  .news-section{padding-bottom:22px}
+  .news-banner{width:100%;margin-bottom:0}
+  .news-entry{grid-template-columns:minmax(0,1fr);gap:17px;padding:24px 0}
+  .news-figure{width:100%;max-width:480px;justify-self:center}
+  .news-date{font-size:11px;margin-bottom:8px}
+  .news-date-zh{font-size:11px}
+  .news-copy h3{font-size:19px;line-height:1.5}
+  .news-title-zh{font-size:14px;line-height:1.8;margin:8px 0 13px}
+  .news-summary{font-size:14px;line-height:1.8}
+  .news-summary-zh{font-size:13.5px;line-height:1.85}
+  .news-actions{gap:4px 22px;margin-top:7px}
+  .news-actions .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-top:0}
+
+  .background-section{padding-bottom:0}
+  .background-card{padding:20px 18px 0}
+  .background-columns{grid-template-columns:minmax(0,1fr);gap:0}
+  .background-column h2{font-size:17px;margin-bottom:18px}
+  .background-column h2 span{font-size:11px;display:inline-block;margin-left:8px}
+  .employment-block{padding-bottom:20px;margin-bottom:22px}
+  .employment-entry{grid-template-columns:36px minmax(0,1fr);gap:5px 14px;align-items:start}
+  .employment-logo{grid-column:1;grid-row:1}
+  .employment-institution{grid-column:2;grid-row:1}
+  .employment-institution h3{font-size:17px}
+  .employment-position{grid-column:2;grid-row:2}
+  .employment-position>p{font-size:14px}
+  .employment-position .compact-role-zh{display:block;margin:2px 0 0}
+  .employment-entry>.period{grid-column:2;grid-row:3;margin-top:3px}
+  [data-background="education"] .background-entry{gap:14px}
+  .background-entry{margin-bottom:24px}
+  .background-entry h3{font-size:16px;line-height:1.5}
+  .compact-chinese{font-size:12px;line-height:1.7;margin-top:3px}
+  .compact-role-row{gap:5px;margin-top:6px}
+  .compact-role-row p{font-size:13px;line-height:1.75}
+  .compact-role-zh{font-size:12px}
+  .compact-department{font-size:12px;line-height:1.75}
+  .compact-role-row .period,.employment-entry>.period{font-size:12px;white-space:normal}
+  .period-zh{font-size:11px}
+  [data-background="experience"]{border-top:1px solid var(--rule);padding-top:22px}
+  .experience-logo-watermark{max-width:100%}
+  .experience-logo-watermark :is(img,svg){max-width:100%}
+
+  :is(#publications,#patents,#awards){padding:0 18px 16px;margin-top:28px;scroll-margin-top:20px}
+  :is(#publications,#patents,#awards) .section-heading{padding:19px 18px 21px;margin:0 -18px;border-left-width:3px}
+  :is(#publications,#patents,#awards) .section-heading h2{font-size:34px;letter-spacing:-.5px}
+  #publications .publication{grid-template-columns:minmax(0,1fr);gap:17px;padding:24px 0}
+  #publications .publication>.paper-content,
+  #publications .publication>.paper-figure,
+  #publications .publication>.publication-meta{grid-column:1}
+  #publications .publication .paper-figure{width:100%;max-width:100%;justify-self:center}
+  #publications .publication .paper-figure :is(img,svg){max-height:260px;object-fit:contain}
+  #publications .paper-figure figcaption{font-size:11px;margin-top:7px}
+  #publications .publication-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:0;min-height:0;font-size:12px}
+  #publications .paper-venue{font-size:12px;line-height:1.7}
+  #publications .paper-title{font-size:17px;line-height:1.6;overflow-wrap:anywhere}
+  .paper-authors{font-size:13px;line-height:1.8}
+  .paper-summary{font-size:14px;line-height:1.8}
+  .expertise{font-size:11px;line-height:1.75}
+  .paper-status,.author-role{font-size:11px}
+  .paper-actions .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-top:4px}
+  .paper-actions{gap:8px 24px}
+  #patents .patent-list-entry{padding:21px 0 21px 30px}
+  #patents .patent-list-entry::before{font-size:16px}
+  #patents .patent-list-title{font-size:15px;line-height:1.7}
+  .patent-title-zh{font-size:13.5px;line-height:1.85}
+  .patent-list-inventors{font-size:12.5px;line-height:1.8}
+  .patent-list-reference{font-size:12px;gap:6px 9px}
+  .patent-list-status{padding-left:9px}
+  .patent-number{font-size:12px;min-width:0}
+  .patent-number .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px}
+  .patent-inline-partner{flex-basis:100%;gap:5px 6px;border-left:0;padding-left:0;line-height:1.85}
+  .patent-inline-org{min-width:0;overflow-wrap:anywhere}
+  #patents .patent-inline-partner>span:first-child{font-size:11px}
+  #awards .award-list li{padding:21px 0 21px 38px}
+  #awards .award-list li::before{width:26px;height:26px;top:23px}
+  .award-en{font-size:14px;line-height:1.8}
+  .award-zh{font-size:13px;line-height:1.85}
+  .more-items>summary{min-height:48px;padding:12px 13px;font-size:13px;line-height:1.8}
+  .when-closed>span,.when-open>span{margin-left:8px;white-space:nowrap}
+  footer{flex-direction:column;gap:4px;padding:23px 0 30px;margin-top:28px;font-size:12px}
+  footer>a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+}
+
+@media screen and (max-width:380px){
+  .page-top,main,footer{width:calc(100% - 32px)}
+  .hero{grid-template-columns:minmax(0,1fr) 80px;column-gap:12px}
+  .hero h1{font-size:40px}
+  .portrait{width:80px}
+  .hero .affiliation{font-size:13px}
+  .contact-links{column-gap:14px}
+  .background-card{padding-left:15px;padding-right:15px}
+  :is(#publications,#patents,#awards){padding-left:15px;padding-right:15px}
+  :is(#publications,#patents,#awards) .section-heading{margin-left:-15px;margin-right:-15px;padding-left:15px;padding-right:15px}
+  :is(#publications,#patents,#awards) .section-heading h2{font-size:32px}
+}
