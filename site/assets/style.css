@@ -145,3 +145,13 @@
 .news-summary{font-size:13px;line-height:1.8;color:#536159;margin:0 0 6px}
 .news-summary-zh{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
 .news-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:3px}
+
+/* Separate academic training, current employment, and wider experience. */
+.background-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.background-column h2 span{margin-left:7px}
+.compact-role-row{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.compact-role-row .period{font-variant-numeric:tabular-nums;white-space:nowrap}
+.compact-role-zh{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.compact-department{font-size:11px;line-height:1.65;color:var(--muted);margin:2px 0}
+.compact-department [lang=zh-CN]{display:block;margin-top:2px}
+.background-entry{margin-bottom:21px}

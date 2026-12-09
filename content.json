@@ -4,30 +4,30 @@
   "github": "https://github.com/HuLUO-hub",
   "scholar": "https://scholar.google.com/citations?user=aoawPFcAAAAJ",
   "site_url": "https://huluo-hub.github.io",
-  "updated": "October 2026",
+  "updated": "December 2026",
   "wechat": "18995477896",
   "profile": {
     "page_title": "Hu Luo | Academic Homepage",
-    "page_description": "Hu Luo, a Ph.D. candidate in Biomedical Engineering at Fudan University, working on vision-based tactile sensing, multidimensional force estimation, and gait biomechanics.",
+    "page_description": "Hu Luo, a postdoctoral researcher at the School of Advanced Manufacturing and Robotics, Peking University, working on tactile sensing, multidimensional force estimation, and embodied intelligence.",
     "top_label": "ACADEMIC PROFILE",
     "research_tagline": "BIOMEDICAL ENGINEERING · TACTILE SENSING",
-    "role": "Ph.D. Candidate in Biomedical Engineering",
-    "affiliation": "Fudan University",
-    "affiliation_zh": "复旦大学",
+    "role": "Postdoctoral Researcher",
+    "affiliation": "Peking University",
+    "affiliation_zh": "北京大学",
     "portrait": "assets/phpto.png",
     "portrait_alt": "Portrait of Hu Luo"
   },
   "intro_paragraphs": [
-    "I am a Ph.D. candidate in Biomedical Engineering at **Fudan University**, focusing on **vision-based tactile sensing and multidimensional force measurement** for gait analysis and robotics. I received my bachelor's degree from **Xi'an Jiaotong University** in 2021. Beyond academia, I founded **Medical and Engineering Innovators (医工学人)** in 2022, a nonprofit community promoting interdisciplinary knowledge sharing across medicine and engineering.",
-    "My doctoral research spans **vision-based tactile sensor development, deep-learning-based force decoupling, sensing-feature analysis, performance benchmarking, and scalable calibration through transfer learning and knowledge distillation**. I have further extended these advances to **wearable sensing systems and large-area force platforms** for dynamic gait analysis. Since 2024, I have collaborated with **ANTA Sports** on sports biomechanics and human movement assessment. Since 2025, I have helped establish **NeoteAI**, translating tactile sensing technologies into embodied robotics and leading the development and launch of multiple tactile sensing products for robotic hands.",
+    "I am a postdoctoral researcher at **Peking University**, in the **School of Advanced Manufacturing and Robotics**, focusing on **vision-based tactile sensing and multidimensional force measurement** for gait analysis and robotics. I received my bachelor's degree from **Xi'an Jiaotong University** in July 2021. Beyond academia, I founded **Medical and Engineering Innovators (医工学人)** in March 2022, a nonprofit community promoting interdisciplinary knowledge sharing across medicine and engineering.",
+    "My doctoral research at **Fudan University** covered **vision-based tactile sensor development, deep-learning-based force decoupling, sensing-feature analysis, performance benchmarking, and scalable calibration through transfer learning and knowledge distillation**. I have further extended these advances to **wearable sensing systems and large-area force platforms** for dynamic gait analysis. Since 2024, I have collaborated with **ANTA Sports** on sports biomechanics and human movement assessment. Since July 2025, I have helped establish **NeoteAI**, translating tactile sensing technologies into embodied robotics and leading the development and launch of multiple tactile sensing products for robotic hands.",
     "My current research interests center on **tactile perception and embodied intelligence**, particularly integrating tactile sensing with learning-based robotic manipulation and control. I am especially interested in **healthcare robotics**, including robotic ultrasound, rehabilitation, and assistive manipulation, where tactile feedback can enable more intelligent, adaptive, and reliable physical interactions."
   ],
   "section_titles": {
     "education": "Education",
     "education_zh": "教育经历",
     "experience": "Experience",
-    "experience_zh": "工作与社会组织经历",
-    "background_more": "More about education & experience",
+    "experience_zh": "创业与社会组织经历",
+    "background_more": "More about education, employment & experience",
     "background_less": "Hide details",
     "publications": "Publications",
     "publications_label": "ACADEMIC OUTPUT",
@@ -41,7 +41,9 @@
     "patents_more": "More patents",
     "awards_more": "More awards",
     "show_fewer": "Show fewer",
-    "additional_entries": "{count} additional entries"
+    "additional_entries": "{count} additional entries",
+    "employment": "Employment",
+    "employment_zh": "任职经历"
   },
   "display": {
     "initial_items": 10,
@@ -50,9 +52,9 @@
   },
   "education": [
     {
-      "period": "2021 — Present",
+      "period": "2021.09 — 2026.12",
       "institution": "Fudan University",
-      "role": "Ph.D. studies in Biomedical Engineering",
+      "role": "Ph.D. in Biomedical Engineering",
       "department": "College of Intelligent Robotics and Advanced Manufacturing",
       "detail": "AI-Based Key Technologies for Multidimensional Force Decoupling and Applications.",
       "institution_zh": "复旦大学",
@@ -61,7 +63,7 @@
       "url": "https://www.fudan.edu.cn/"
     },
     {
-      "period": "2017 — 2021",
+      "period": "2017.09 — 2021.07",
       "institution": "Xi’an Jiaotong University",
       "role": "Bachelor of Biomedical Engineering",
       "department": "School of Life Science and Technology",
@@ -74,7 +76,7 @@
   ],
   "experience": [
     {
-      "period": "2025 — Present",
+      "period": "2025.07 — Present",
       "institution": "NeoteAI",
       "role": "Co-founder & Technical Consultant, Haptics Division",
       "department": "Tactile sensing & embodied intelligence",
@@ -86,7 +88,7 @@
       "intro": "NeoteAI develops tactile sensing hardware and embodied intelligence technologies for robotic manipulation."
     },
     {
-      "period": "2022 — Present",
+      "period": "2022.03 — Present",
       "institution": "Medical and Engineering Innovators",
       "role": "Founder & President",
       "department": "Medical–engineering exchange & public-interest science communication",
@@ -1340,6 +1342,23 @@
       "image_alt": "Hands demonstrating a fingertip tactile sensor in a WAIC Live broadcast.",
       "source_url": "https://neoteai.com/news/22.html",
       "source_label": "Company report"
+    }
+  ],
+  "employment": [
+    {
+      "period": "2026.12 — Present",
+      "institution": "Peking University",
+      "institution_zh": "北京大学",
+      "role": "Postdoctoral Researcher",
+      "role_zh": "博士后研究员",
+      "department": "School of Advanced Manufacturing and Robotics",
+      "department_zh": "先进制造与机器人学院",
+      "department_url": "https://amr.pku.edu.cn/",
+      "show_department": true,
+      "detail": "Postdoctoral appointment beginning in December 2026.",
+      "logo": "assets/logos/pku-red.png",
+      "logo_kind": "seal",
+      "url": "https://www.pku.edu.cn/"
     }
   ]
 }

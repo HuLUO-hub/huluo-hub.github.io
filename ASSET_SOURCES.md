@@ -14,3 +14,10 @@ The NeoteAI and MEI introductions are short English paraphrases of their officia
 The portrait was extracted from the user's supplied CV.
 
 Compact background revision: the Fudan logo uses the existing blue SVG from https://upload.wikimedia.org/wikipedia/commons/4/44/Fudan_University_Logo.svg (color #0E419C); its Illustrator CSS class was scoped for safe inline display, with paths unchanged. The Commons page marks the seal public domain. The XJTU asset is the existing red, transparent RGBA PNG from https://cdn.urongda.com/images/normal/medium/xian-jiaotong-university-logo-1024px.png. Neither logo was AI-redrawn or recolored. Earlier black/white assets remain unused in the assets directory for provenance.
+
+## Peking University employment update · 9 December 2026
+
+- Official logo: https://www.pku.edu.cn/pku_logo_red.png (linked as the touch icon on https://www.pku.edu.cn/).
+- Local asset: `site/assets/logos/pku-red.png`. The logo is used without recoloring or cropping.
+- Official school name: School of Advanced Manufacturing and Robotics / 先进制造与机器人学院, verified at https://amr.pku.edu.cn/ and https://www.isd.pku.edu.cn/en/detail.php?id=778.
+- The postdoctoral appointment and all education, employment, and organization dates were supplied by Hu Luo on 9 December 2026. The homepage identity was updated to match the stated current appointment.
