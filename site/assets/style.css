@@ -146,12 +146,22 @@
 .news-summary-zh{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
 .news-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:3px}
 
-/* Separate academic training, current employment, and wider experience. */
-.background-columns{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+/* Current employment above a compact education / experience pair. */
+.background-card{padding-bottom:2px}
+.background-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
 .background-column h2 span{margin-left:7px}
-.compact-role-row{display:flex;flex-direction:column;gap:4px;margin-top:5px}
+.compact-role-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-top:5px}
 .compact-role-row .period{font-variant-numeric:tabular-nums;white-space:nowrap}
 .compact-role-zh{display:block;font-size:11px;color:var(--muted);font-weight:400}
 .compact-department{font-size:11px;line-height:1.65;color:var(--muted);margin:2px 0}
 .compact-department [lang=zh-CN]{display:block;margin-top:2px}
 .background-entry{margin-bottom:21px}
+.employment-block{border-bottom:1px solid var(--rule);padding-bottom:21px;margin-bottom:23px}
+.employment-entry{display:grid;grid-template-columns:36px 205px minmax(0,1fr) auto;gap:20px;align-items:center}
+.employment-entry+.employment-entry{margin-top:20px}
+.employment-logo,.employment-logo img{display:block;width:36px;height:36px;object-fit:contain}
+.employment-institution h3{font:500 16px/1.4 var(--sans)}
+.employment-position>p{font-size:13px;line-height:1.6;margin:0 0 3px;color:var(--green)}
+.employment-position .compact-role-zh{display:inline;margin-left:12px}
+.employment-position .compact-department{margin:0}
+.employment-entry>.period{font-size:12px;padding:0;font-style:italic;font-variant-numeric:tabular-nums}
