@@ -268,3 +268,9 @@
 #patents .patent-inline-partner>span:first-child{padding:0 5px;background:#edf3e9;border-radius:2px;font-size:10px}
 #patents .patent-inline-partner.collaboration>span:first-child{background:#edf2f6}
 #awards .award-list li::before{color:var(--chapter);width:29px;height:29px;border:1px solid var(--edge);background:var(--wash);border-radius:50%;display:grid;place-items:center;font-size:12px;top:21px}
+
+
+/* Short, bright-red swallowtail ribbon for News. */
+.news-section{border-top:0;padding-top:0}
+.news-banner{width:124px;height:34px;display:flex;align-items:center;padding:0 28px 0 18px;margin:0 0 7px;background:#e53935;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
+.news-banner h2{font:400 24px/1 var(--serif);color:#fff;letter-spacing:0}

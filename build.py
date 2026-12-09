@@ -115,8 +115,8 @@ def news_item(item):
 
 news=''
 if D.get('news'):
-    news_heading=section_head('RECENT UPDATES · 研究动态','News','新闻')
-    news=f'<section class="cv-section news-section" id="news" aria-label="News 新闻">{news_heading}<div class="news-list">'+''.join(news_item(item) for item in D['news'])+'</div></section>'
+    news_heading='<header class="news-banner"><h2 id="news-heading">News</h2></header>'
+    news=f'<section class="cv-section news-section" id="news" aria-labelledby="news-heading">{news_heading}<div class="news-list">'+''.join(news_item(item) for item in D['news'])+'</div></section>'
 
 bio=''
 chinese_bio=D.get('intro_paragraphs_zh',[])
@@ -171,7 +171,7 @@ def award(text):
     return f'<li><span class="award-en">{e(text)}</span>{zh_span(D.get("awards_zh",{}).get(text,""),"award-zh")}</li>'
 awards=f'<section class="cv-section" id="awards">{section_head(e(T["awards_label"]),e(T["awards"]),T.get("awards_zh",""))}{collection(D["awards"],award,"award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=soft-sections-20261209"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated / 更新 {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=news-ribbon-20261209"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated / 更新 {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:
