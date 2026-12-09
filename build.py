@@ -93,12 +93,8 @@ def patent_partners(p):
         assert relationship in ('commercialized','collaboration'), 'Patent partnership type must be commercialized or collaboration.'
         org=catalog[item['organization']]
         assert org.get('name'), 'Fill the patent organization name before linking it to a patent.'
-        logo=''
-        if org.get('logo'):
-            path=OUT/org['logo']
-            assert path.is_file(), 'Patent organization logo not found: '+org['logo']
-            logo=f'<img class="patent-inline-logo" src="{e(org["logo"],quote=True)}" alt="" loading="lazy">'
-        identity=logo+f'<span>{e(org["name"])}</span>'
+        chinese=f' <span lang="zh-CN">({e(org["name_zh"])})</span>' if org.get('name_zh') else ''
+        identity=e(org['name'])+chinese
         identity=link(org['url'],identity,'patent-inline-org') if org.get('url') else f'<span class="patent-inline-org">{identity}</span>'
         label=labels.get(relationship, 'Commercialized' if relationship=='commercialized' else 'Collaboration')
         note=f'<span class="patent-partner-note">{e(item["note"])}</span>' if item.get('note') else ''
@@ -108,18 +104,15 @@ def patent_partners(p):
 def patent(p):
     number=link('https://patents.google.com/patent/'+p['number']+'/en',e(p['number'])+' ↗','text-link') if p['number'].startswith('CN') else e('Application '+p['number'])
     inventors=e(p['inventors']).replace('Luo Hu','<strong class="author">Luo Hu</strong>')
-    return f'<li class="patent-list-entry" data-number="{e(p["number"],quote=True)}"><h4 class="patent-list-title">{e(p["title"])}</h4><p class="patent-list-inventors">{inventors}</p><div class="patent-list-reference"><span class="patent-number">{number}</span><span class="patent-list-status">{e(p["status"])}</span>{patent_partners(p)}</div></li>'
+    return f'<li class="patent-list-entry" data-number="{e(p["number"],quote=True)}"><h3 class="patent-list-title">{e(p["title"])}</h3><p class="patent-list-inventors">{inventors}</p><div class="patent-list-reference"><span class="patent-number">{number}</span><span class="patent-list-status">{e(p["status"])}</span>{patent_partners(p)}</div></li>'
 
-def patent_group(items,title,anchor,start=0):
-    if not items: return ''
-    return f'<div class="patent-group"><h3 id="{anchor}" class="patent-group-heading">{e(title)} <span>{len(items)} entries</span></h3><ol class="patent-compact-list" aria-labelledby="{anchor}" start="{start+1}" style="--patent-start:{start}">'+''.join(patent(p) for p in items)+'</ol></div>'
-
-commercialized=[p for p in D['patents'] if any(x['type']=='commercialized' for x in p.get('partnerships',[]))]
-other_patents=[p for p in D['patents'] if not any(x['type']=='commercialized' for x in p.get('partnerships',[]))]
-patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">Patents and applications, with commercialized inventions listed separately. <span class="collection-total">{len(D["patents"])} entries</span></p>{patent_group(commercialized,"Commercialized patents","commercialized-patents")}{patent_group(other_patents,"Other patents & applications" if commercialized else "Patents & applications","other-patents",len(commercialized))}</section>'
+# Stable ordering keeps commercialized inventions first within one continuous list.
+patent_order=sorted(D['patents'],key=lambda p:not any(x['type']=='commercialized' for x in p.get('partnerships',[])))
+patent_list='<ol class="patent-compact-list" aria-label="Patent list">'+''.join(patent(p) for p in patent_order)+'</ol>'
+patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">{e(T["patents_intro"])} <span class="collection-total">{len(D["patents"])} entries</span></p>{patent_list}</section>'
 awards=f'<section class="cv-section" id="awards">{section_head("04",e(T["awards_label"]),e(T["awards"]))}{collection(D["awards"],lambda x:f"<li>{e(x)}</li>","award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=patents-list-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=patents-unified-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:

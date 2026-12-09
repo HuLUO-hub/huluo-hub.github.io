@@ -55,7 +55,7 @@ python -m http.server 8000 --directory site
 
 替换图片时可使用 SVG、PNG 或 JPG。若换成论文原图，请同步将 `build.py` 中的图注 Research schematic 改为准确的图片说明，并更新素材来源。
 
-专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区不再使用前 5 条展示或 More 折叠，也不显示长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目自动进入 Commercialized patents，其余进入 Other patents & applications；`collaboration` 不视为已转化。各组沿用数据中的顺序，每条专利只展示一次。
+专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区使用一个完整的连续编号列表，不设分类标题、前 5 条重点展示、More 折叠或长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目优先排列，其余随后，内部均沿用数据中的顺序，每条专利只展示一次；`collaboration` 不视为已转化。合作单位以 `Commercialized · English name (中文名)` 或 `Collaboration · English name (中文名)` 显示，使用 `patent_organizations` 中的 `name` 和 `name_zh`，不展示公司图标。
 
 ## 内容来源与待补充项
 
