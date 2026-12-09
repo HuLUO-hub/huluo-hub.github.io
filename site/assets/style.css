@@ -171,7 +171,7 @@
 .compact-logo.seal{width:36px;height:36px}
 .background-entry.has-background-logo{display:block;position:relative;isolation:isolate;min-height:65px}
 .has-background-logo .background-entry-copy{position:relative;z-index:1}
-.experience-logo-watermark{position:absolute;z-index:0;left:0;top:50%;transform:translateY(-50%);height:36px;width:auto;opacity:.16;pointer-events:none}
+.experience-logo-watermark{position:absolute;z-index:0;left:0;top:50%;transform:translateY(-50%);height:36px;width:auto;opacity:.30;pointer-events:none}
 .experience-logo-watermark :is(img,svg){display:block;height:100%;width:auto;max-width:none;object-fit:contain}
 
 /* Bilingual hierarchy: original records first, concise Chinese directly below. */

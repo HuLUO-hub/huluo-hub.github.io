@@ -127,3 +127,5 @@ Publications、Patents、Awards 仅显示英文栏目名，不显示副标题、
 - `build.py` 在每次构建发布时按 Asia/Shanghai 时区自动生成更新时间；无需手动维护 `content.json` 的历史 `updated` 字段，访问页面本身不会改变日期。
 - 手机采用用户选定的 B 档：News、Publications 配图和 Experience 的 NeoteAI／医工学人 Logo 均为 30% 不透明度，统一由 `--mobile-art-opacity` 控制，放在对应条目文字后方；底图不接收点击、不进入键盘焦点或读屏，原图链接仅在桌面显示。
 - 论文标题、作者、状态、简介以及新闻文字均完整保留；手机叠图区域适当加深正文颜色以保证可读性。
+
+- 电脑与平板端 Experience 的 NeoteAI／医工学人底图 Logo 也统一为 30% 不透明度，与手机 B 档一致；大小和位置不变。
