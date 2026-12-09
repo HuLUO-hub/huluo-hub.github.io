@@ -8,21 +8,21 @@
   "wechat": "18995477896",
   "profile": {
     "page_title": "Hu Luo | Academic Homepage",
-    "page_description": "Hu Luo, a postdoctoral researcher at the School of Advanced Manufacturing and Robotics, Peking University, working on tactile sensing, multidimensional force estimation, and embodied intelligence.",
+    "page_description": "Hu Luo, a postdoctoral researcher at the School of Advanced Manufacturing and Robotics, Peking University, with research interests in tactile sensing, robot interaction, and tactile-based humanoid control.",
     "top_label": "ACADEMIC PROFILE · 学术主页",
-    "research_tagline": "TACTILE SENSING · ROBOTICS · BIOMECHANICS",
+    "research_tagline": "TACTILE SENSING · ROBOT INTERACTION · HUMANOID CONTROL",
     "role": "Postdoctoral Researcher",
     "affiliation": "Peking University",
     "affiliation_zh": "北京大学",
     "portrait": "assets/phpto.png",
     "portrait_alt": "Portrait of Hu Luo",
-    "research_tagline_zh": "触觉感知 · 机器人 · 生物力学",
+    "research_tagline_zh": "触觉感知 · 机器人交互 · 人形机器人控制",
     "role_zh": "博士后研究员"
   },
   "intro_paragraphs": [
-    "I am a postdoctoral researcher in the **School of Advanced Manufacturing and Robotics at Peking University**. My work connects **vision-based tactile sensing, multidimensional force measurement, and robot interaction**. I trained in Biomedical Engineering at **Fudan University** (Ph.D.) and **Xi’an Jiaotong University** (bachelor’s degree).",
-    "My research spans sensor design, force decoupling, calibration, and validation, with applications in **robotic manipulation, wearable sensing, and gait biomechanics**. I co-founded **NeoteAI** to translate tactile sensing into robotic products, founded **Medical and Engineering Innovators**, and collaborate with **ANTA Sports** on human movement assessment.",
-    "I am interested in **tactile perception for embodied intelligence and healthcare robotics**, including force-aware manipulation, robotic ultrasound, rehabilitation, and assistive systems."
+    "I am a postdoctoral researcher in the **School of Advanced Manufacturing and Robotics at Peking University**. I trained in Biomedical Engineering at **Fudan University** (Ph.D.) and **Xi’an Jiaotong University** (bachelor’s degree). My future research will focus on **tactile sensing, robot interaction, and tactile-based humanoid control**.",
+    "My previous research spans innovative sensor design, multidimensional force sensing and interaction, calibration, and validation, with applications in **robotic manipulation, wearable sensing, and gait biomechanics**. I co-founded **NeoteAI (Shanghai Xinzhi Embodied Intelligence Technology Co., Ltd.)** to bring tactile technologies into industrial use, and founded **Medical and Engineering Innovators**, a student academic organization spanning multiple universities. With **ANTA Group**, I work on the detection and assessment of multidimensional plantar forces during movement.",
+    "I am interested in **tactile perception and artificial intelligence**, including multidimensional force sensing, robotic manipulation, humanoid robots, and rehabilitation and assistive systems."
   ],
   "section_titles": {
     "education": "Education",
@@ -1241,7 +1241,7 @@
     "Li Ning Sportswear Innovation Award, The 1st World Congress on Sports Science and Technology (WCSST2025), The Hong Kong Polytechnic University, Hong Kong, China, Dec. 2025.",
     "Silver Medal, The 6th China (Shanghai) International Exhibition of Inventions, Shanghai, China, Jun. 2023.",
     "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.",
-    "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, China, Jul. 2024.",
+    "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, Sanya, China, Jul. 2024.",
     "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.",
     "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023."
   ],
@@ -1441,9 +1441,9 @@
     }
   ],
   "intro_paragraphs_zh": [
-    "现任**北京大学先进制造与机器人学院博士后研究员**，研究**视触觉传感、多维力测量与机器人交互**。博士、本科分别就读于复旦大学和西安交通大学，专业均为生物医学工程。",
-    "研究涵盖传感器设计、力解耦、标定与验证，面向**机器人操作、可穿戴感知和步态生物力学**。参与创立**上海新智**，推动触觉技术产品化；创办**医工学人**，并与**安踏**开展人体运动评估合作。",
-    "关注**触觉感知、具身智能与医疗机器人**，包括力感知操作、机器人超声、康复与辅助系统。"
+    "现任**北京大学先进制造与机器人学院博士后研究员**。博士、本科分别就读于**复旦大学**和**西安交通大学**，专业均为生物医学工程。未来主要研究**触觉感知、机器人交互与基于触觉的人形机器人控制**。",
+    "既往研究涵盖传感器创新设计、多维力感知与交互、标定与验证，面向**机器人操作、可穿戴感知和步态生物力学**。参与创立**上海新智具身智能科技有限公司**，推动触觉技术产业化落地；创办跨高校学生学术组织**医工学人**，并与**安踏集团**开展运动过程中足底多维力的检测与评估合作。",
+    "关注**触觉感知与人工智能**，包括多维力感知、机器人操作、人形机器人，以及康复与辅助系统。"
   ],
   "publication_status_zh": {
     "Published": "已发表",
@@ -1472,7 +1472,7 @@
     "Li Ning Sportswear Innovation Award, The 1st World Congress on Sports Science and Technology (WCSST2025), The Hong Kong Polytechnic University, Hong Kong, China, Dec. 2025.": "首届世界运动科学与技术大会（WCSST 2025）李宁运动服装创新奖 · 香港理工大学，中国香港 · 2025.12",
     "Silver Medal, The 6th China (Shanghai) International Exhibition of Inventions, Shanghai, China, Jun. 2023.": "第六届中国（上海）国际发明创新展览会银奖 · 中国上海 · 2023.06",
     "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.": "上海人体运动生物力学与临床转化国际会议优秀口头报告奖 · 中国上海 · 2026.07",
-    "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, China, Jul. 2024.": "第九届全国大学生生物医学工程创新设计竞赛二等奖 · 中国 · 2024.07",
+    "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, Sanya, China, Jul. 2024.": "第九届全国大学生生物医学工程创新设计竞赛二等奖 · 中国三亚 · 2024.07",
     "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.": "2023 年高校发明选拔赛铜奖 · 中国上海 · 2023.06",
     "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023.": "2023 年秋季上海市研究生医工交叉学术论坛优秀论文一等奖 · 中国上海 · 2023.09"
   }
