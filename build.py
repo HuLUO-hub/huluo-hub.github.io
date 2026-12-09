@@ -25,7 +25,7 @@ def institution(x):
     intro=f'<p class="institution-intro">{e(x["intro"])}</p>' if x.get('intro') else ''
     return f'''<article class="institution-row"><a class="institution-logo" href="{e(x['url'])}" aria-label="{e(x['institution'])} official website">{logo}</a><div class="institution-content"><div class="institution-heading"><h3>{link(x['url'],e(x['institution']))}<span lang="zh-CN">{e(x['institution_zh'])}</span></h3><span class="period">{e(x['period'])}</span></div><p class="role">{e(x['role'])}</p><p class="department">{e(x['department'])}</p>{intro}<p class="institution-detail">{e(x['detail'])}</p></div></article>'''
 
-def institution_compact(x):
+def institution_compact(x,background_logo=False):
     if x['logo'].endswith('.svg'):
         logo=(OUT/x['logo']).read_text(encoding='utf-8').replace('<svg ',f'<svg role="img" aria-label="{e(x["institution"])} logo" ',1)
     else:
@@ -38,7 +38,12 @@ def institution_compact(x):
         if x.get('department_url'): label=link(x['department_url'],label)
         if x.get('department_zh'): label+=f'<span lang="zh-CN">{e(x["department_zh"])}</span>'
         department=f'<div class="compact-department">{label}</div>'
-    return f'''<article class="background-entry"><a class="compact-logo {e(x['logo_kind'])}" href="{e(x['url'])}" aria-label="{e(x['institution'])} official website">{logo}</a><div class="background-entry-copy"><h3>{link(x['url'],e(x['institution']))}</h3>{chinese}<div class="compact-role-row"><p>{e(x['role'])}{role_zh}</p>{department}<span class="period">{e(x['period'])}</span></div></div></article>'''
+    if background_logo:
+        logo_element=f'<span class="experience-logo-watermark" aria-hidden="true">{logo}</span>'
+    else:
+        logo_element=f'<a class="compact-logo {e(x["logo_kind"])}" href="{e(x["url"])}" aria-label="{e(x["institution"])} official website">{logo}</a>'
+    row_class='background-entry has-background-logo' if background_logo else 'background-entry'
+    return f'''<article class="{row_class}">{logo_element}<div class="background-entry-copy"><h3>{link(x['url'],e(x['institution']))}</h3>{chinese}<div class="compact-role-row"><p>{e(x['role'])}{role_zh}</p>{department}<span class="period">{e(x['period'])}</span></div></div></article>'''
 
 def employment_item(x):
     logo=f'<img src="{e(x["logo"],quote=True)}" alt="{e(x["institution"],quote=True)} logo">'
@@ -104,7 +109,7 @@ bio=''.join(f'<p class="hero-bio">{intro_text(p)}</p>' for p in D['intro_paragra
 wechat=f'<details class="wechat"><summary aria-label="Show WeChat QR code">WeChat <span aria-hidden="true">+</span></summary><div class="wechat-card"><img class="wechat-qr" src="{e(D.get("wechat_qr", "assets/wechat-qr.png"),quote=True)}" alt="WeChat QR code for {e(D["name"],quote=True)}" width="220" height="220"><span>Scan to connect on WeChat</span></div></details>'
 hero=f'''<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> {e(P["research_tagline"])}</p><h1>{e(D['name'])}</h1><p class="affiliation">{e(P["role"])} · {e(P["affiliation"])} <span lang="zh-CN">{e(P["affiliation_zh"])}</span></p>{bio}<div class="contact-links">{link('mailto:'+D['email'],e(D['email'])+' ↗')}{link(D['scholar'],'Google Scholar ↗')}{link(D['github'],'GitHub ↗')}{wechat}</div></div><figure class="portrait"><div class="portrait-frame"><img src="{e(P["portrait"],quote=True)}" alt="{e(P["portrait_alt"],quote=True)}" width="300" height="375"></div></figure></section>'''
 background_groups=[key for key in ('education','experience') if D.get(key)]
-background_columns=''.join(f'<div class="background-column" data-background="{key}"><h2>{e(T[key])} <span lang="zh-CN">{e(T[key+"_zh"])}</span></h2>'+''.join(institution_compact(x) for x in D[key])+'</div>' for key in background_groups)
+background_columns=''.join(f'<div class="background-column" data-background="{key}"><h2>{e(T[key])} <span lang="zh-CN">{e(T[key+"_zh"])}</span></h2>'+''.join(institution_compact(x,background_logo=key=='experience') for x in D[key])+'</div>' for key in background_groups)
 employment_block=''
 if D.get('employment'):
     employment_block=f'<div class="background-column employment-block" id="employment" data-background="employment"><h2>{e(T["employment"])} <span lang="zh-CN">{e(T["employment_zh"])}</span></h2>'+''.join(employment_item(x) for x in D['employment'])+'</div>'
@@ -143,7 +148,7 @@ patent_list='<ol class="patent-compact-list" aria-label="Patent list">'+''.join(
 patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">{e(T["patents_intro"])} <span class="collection-total">{len(D["patents"])} entries</span></p>{patent_list}</section>'
 awards=f'<section class="cv-section" id="awards">{section_head("04",e(T["awards_label"]),e(T["awards"]))}{collection(D["awards"],lambda x:f"<li>{e(x)}</li>","award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=employment-top-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=experience-logos-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:
