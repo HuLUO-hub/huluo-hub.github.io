@@ -112,3 +112,23 @@
 .wechat-card { width: 252px; padding: 15px; background: #fff; }
 .wechat-card .wechat-qr { display: block; width: 220px; height: auto; max-width: 100%; margin: 0 auto 10px; object-fit: contain; }
 .wechat-card span { text-align: center; letter-spacing: 0; line-height: 1.5; }
+
+
+/* Compact patent lists, aligned with the Awards section. */
+.patent-group{margin:26px 0 0 46px}
+.patent-group+.patent-group{margin-top:30px}
+.patent-group-heading{display:flex;align-items:baseline;gap:14px;font:600 15px/1.5 var(--sans);color:var(--green);margin:0 0 8px}
+.patent-group-heading>span{font-size:11px;font-weight:400;color:var(--muted)}
+.patent-compact-list{list-style:none;padding:0;margin:0;counter-reset:patents var(--patent-start,0)}
+.patent-list-entry{position:relative;padding:16px 0 16px 43px;border-bottom:1px solid var(--rule)}
+.patent-list-entry:last-child{border-bottom:0}
+.patent-list-entry::before{counter-increment:patents;content:counter(patents,decimal-leading-zero);position:absolute;left:0;top:19px;font:17px var(--serif);color:var(--accent)}
+.patent-list-title{font:500 14px/1.65 var(--sans);margin:0 0 3px;color:var(--ink)}
+.patent-list-inventors{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.patent-list-reference{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:11px;line-height:1.6;margin-top:5px;color:var(--muted)}
+.patent-list-reference .text-link{margin:0}
+.patent-list-status{border-left:1px solid var(--rule);padding-left:12px}
+.patent-inline-partner{display:inline-flex;align-items:center;flex-wrap:wrap;gap:7px;border-left:1px solid var(--rule);padding-left:12px;color:var(--green)}
+.patent-inline-partner.collaboration{color:#506979}
+.patent-inline-org{display:inline-flex;align-items:center;gap:7px}
+.patent-inline-logo{display:block;width:48px;height:20px;object-fit:contain}

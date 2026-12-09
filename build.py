@@ -87,7 +87,7 @@ publications=f'''<section class="cv-section" id="publications">{section_head('02
 def patent_partners(p):
     catalog=D.get('patent_organizations', {})
     labels=D.get('patent_labels', {})
-    cards=[]
+    partners=[]
     for item in p.get('partnerships', []):
         relationship=item['type']
         assert relationship in ('commercialized','collaboration'), 'Patent partnership type must be commercialized or collaboration.'
@@ -97,27 +97,29 @@ def patent_partners(p):
         if org.get('logo'):
             path=OUT/org['logo']
             assert path.is_file(), 'Patent organization logo not found: '+org['logo']
-            visual=path.read_text(encoding='utf-8').replace('<svg ',f'<svg role="img" aria-label="{e(org["name"])} logo" ',1) if path.suffix.lower()=='.svg' else f'<img src="{e(org["logo"])}" alt="{e(org["name"])} logo" loading="lazy">'
-            logo=f'<span class="patent-org-logo">{visual}</span>'
-        name=f'<span class="patent-org-name">{e(org["name"])}'
-        if org.get('name_zh'): name+=f'<span lang="zh-CN">{e(org["name_zh"])}</span>'
-        name+='</span>'
-        identity=logo+name
-        identity=link(org['url'],identity,'patent-org') if org.get('url') else f'<span class="patent-org">{identity}</span>'
+            logo=f'<img class="patent-inline-logo" src="{e(org["logo"],quote=True)}" alt="" loading="lazy">'
+        identity=logo+f'<span>{e(org["name"])}</span>'
+        identity=link(org['url'],identity,'patent-inline-org') if org.get('url') else f'<span class="patent-inline-org">{identity}</span>'
         label=labels.get(relationship, 'Commercialized' if relationship=='commercialized' else 'Collaboration')
         note=f'<span class="patent-partner-note">{e(item["note"])}</span>' if item.get('note') else ''
-        cards.append(f'<div class="patent-partner {relationship}"><span class="relationship-label">{e(label)}</span>{identity}{note}</div>')
-    return '<div class="patent-partners">'+''.join(cards)+'</div>' if cards else ''
+        partners.append(f'<span class="patent-inline-partner {relationship}"><span>{e(label)}</span><span aria-hidden="true">·</span>{identity}{note}</span>')
+    return ''.join(partners)
 
 def patent(p):
     number=link('https://patents.google.com/patent/'+p['number']+'/en',e(p['number'])+' ↗','text-link') if p['number'].startswith('CN') else e('Application '+p['number'])
-    summary=f'<p class="patent-summary">{e(p["summary"])}</p>' if p.get('summary') else ''
     inventors=e(p['inventors']).replace('Luo Hu','<strong class="author">Luo Hu</strong>')
-    return f'<li class="patent" data-number="{p["number"]}"><div class="patent-meta">{patent_partners(p)}</div><div class="patent-content"><h3>{e(p["title"])}</h3><p>{inventors}</p>{summary}<div class="patent-reference"><span class="badge">{e(p["status"])}</span><span class="patent-number">{number}</span></div></div></li>'
-patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">{e(T["patents_intro"])} <span class="collection-total">{len(D["patents"])} entries</span></p>{collection(D["patents"],patent,"patent","patents & applications")}</section>'
+    return f'<li class="patent-list-entry" data-number="{e(p["number"],quote=True)}"><h4 class="patent-list-title">{e(p["title"])}</h4><p class="patent-list-inventors">{inventors}</p><div class="patent-list-reference"><span class="patent-number">{number}</span><span class="patent-list-status">{e(p["status"])}</span>{patent_partners(p)}</div></li>'
+
+def patent_group(items,title,anchor,start=0):
+    if not items: return ''
+    return f'<div class="patent-group"><h3 id="{anchor}" class="patent-group-heading">{e(title)} <span>{len(items)} entries</span></h3><ol class="patent-compact-list" aria-labelledby="{anchor}" start="{start+1}" style="--patent-start:{start}">'+''.join(patent(p) for p in items)+'</ol></div>'
+
+commercialized=[p for p in D['patents'] if any(x['type']=='commercialized' for x in p.get('partnerships',[]))]
+other_patents=[p for p in D['patents'] if not any(x['type']=='commercialized' for x in p.get('partnerships',[]))]
+patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">Patents and applications, with commercialized inventions listed separately. <span class="collection-total">{len(D["patents"])} entries</span></p>{patent_group(commercialized,"Commercialized patents","commercialized-patents")}{patent_group(other_patents,"Other patents & applications" if commercialized else "Patents & applications","other-patents",len(commercialized))}</section>'
 awards=f'<section class="cv-section" id="awards">{section_head("04",e(T["awards_label"]),e(T["awards"]))}{collection(D["awards"],lambda x:f"<li>{e(x)}</li>","award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style-wechat-v6.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D["name"])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=patents-list-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:
@@ -128,3 +130,4 @@ for filename,anchor in [('experience.html','experience'),('publications.html','p
 (OUT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+D['site_url']+'/sitemap.xml\n',encoding='utf-8')
 (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+e(D['site_url'])+'/</loc></url></urlset>',encoding='utf-8')
 print('Built single-page academic CV and legacy URL redirects.')
+

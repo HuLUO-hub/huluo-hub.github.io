@@ -6,7 +6,7 @@
 
 ## 先预览
 
-直接用浏览器打开 `site/index.html`。全部内容和图片均使用本地文件，无需安装依赖。点击 WeChat 展示微信号；论文和专利各先展示 10 条，点击 More 展开全部。旧版分页面地址会自动跳转到主页相应位置。
+直接用浏览器打开 `site/index.html`。全部内容和图片均使用本地文件，无需安装依赖。点击 WeChat 展示微信号；论文按配置先显示 5 条，点击 More 展开全部；专利全部以紧凑列表显示，已转化专利单列在前，其余专利和申请列在后。旧版分页面地址会自动跳转到主页相应位置。
 
 如需本地服务器，可在本文件所在目录运行：
 
@@ -55,7 +55,7 @@ python -m http.server 8000 --directory site
 
 替换图片时可使用 SVG、PNG 或 JPG。若换成论文原图，请同步将 `build.py` 中的图注 Research schematic 改为准确的图片说明，并更新素材来源。
 
-专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。
+专利 `status` 使用 `Published`、`Granted` 或 `Filed`。中文申请公开和授权分开显示。专利区不再使用前 5 条展示或 More 折叠，也不显示长篇简介；标题、发明人、编号、状态和合作单位保留。`partnerships` 中含 `commercialized` 的条目自动进入 Commercialized patents，其余进入 Other patents & applications；`collaboration` 不视为已转化。各组沿用数据中的顺序，每条专利只展示一次。
 
 ## 内容来源与待补充项
 
@@ -74,8 +74,9 @@ python -m http.server 8000 --directory site
 
 ## 验证范围
 
-新版检查内容数量、原文链接、机构标志、单页顺序、本地资源引用、微信号和 More 的展开与收起。两类折叠区均使用原生 HTML，可用键盘操作，也不依赖 JavaScript。奖励不足 10 条时全部显示，新增超过 10 条后同样出现 More。
+新版检查内容数量、原文链接、机构标志、单页顺序、本地资源引用、微信号和 More 的展开与收起。论文折叠区使用原生 HTML，可用键盘操作，也不依赖 JavaScript；专利列表全量展开。奖励不足 10 条时全部显示，新增超过 10 条后同样出现 More。
 
 GitHub Pages 工作流已配置，但尚未在远程仓库运行。网站没有部署完成的声明；正式发布后需要检查一次线上页面和 HTTPS。
 
 官方发布说明：https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+
