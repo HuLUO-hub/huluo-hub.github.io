@@ -147,7 +147,8 @@ def patent_partners(p):
         assert relationship in ('commercialized','collaboration'), 'Patent partnership type must be commercialized or collaboration.'
         org=catalog[item['organization']]
         assert org.get('name'), 'Fill the patent organization name before linking it to a patent.'
-        identity=e(org['name'])
+        chinese=f' <span lang="zh-CN">({e(org["name_zh"])})</span>' if org.get('name_zh') else ''
+        identity=e(org['name'])+chinese
         identity=link(org['url'],identity,'patent-inline-org') if org.get('url') else f'<span class="patent-inline-org">{identity}</span>'
         label=labels.get(relationship, 'Commercialized' if relationship=='commercialized' else 'Collaboration')
         note=f'<span class="patent-partner-note">{e(item["note"])}</span>' if item.get('note') else ''
