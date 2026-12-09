@@ -173,3 +173,59 @@
 .has-background-logo .background-entry-copy{position:relative;z-index:1}
 .experience-logo-watermark{position:absolute;z-index:0;left:0;top:50%;transform:translateY(-50%);height:36px;width:auto;opacity:.16;pointer-events:none}
 .experience-logo-watermark :is(img,svg){display:block;height:100%;width:auto;max-width:none;object-fit:contain}
+
+/* Bilingual hierarchy: original records first, concise Chinese directly below. */
+[lang="zh-CN"]{font-family:var(--sans)}
+.hero h1{font-size:62px;letter-spacing:-1.6px}
+.research-tagline-zh{display:block;margin:6px 0 0 18px;font-size:10px;letter-spacing:1px;font-weight:400}
+.affiliation .affiliation-zh{display:block;margin:6px 0 0;font-size:14px;line-height:1.65;letter-spacing:.3px;color:var(--muted)}
+.bio-pair+.bio-pair{margin-top:17px}
+.hero-bio{font-size:14px;line-height:1.85}
+.hero-bio-zh{max-width:745px;font-size:12.5px;line-height:1.9;color:#64706a;margin:7px 0 0}
+.hero-bio strong{font-weight:600;color:#344d42}
+.hero-bio-zh strong{font-weight:500;color:#465f52}
+.contact-links{flex-wrap:wrap;gap:12px 21px;font-size:11px;margin-top:24px}
+.portrait{padding-top:59px}
+.section-heading{margin-bottom:27px}
+.section-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin:-8px 0 14px 46px;line-height:1.8}
+.section-intro-zh{display:block;font-size:12px;color:#758078;margin-top:3px}
+.collection-total{float:none;flex-shrink:0;white-space:nowrap;letter-spacing:.1px}
+.section-title-zh{font-size:16px;margin-left:15px;letter-spacing:.5px}
+.news-date-zh{font-size:10px;letter-spacing:0;margin-left:13px;color:var(--muted)}
+.news-title-zh{font-size:13px;line-height:1.8}
+.compact-role-zh{font-size:11.5px;line-height:1.8;margin-top:3px}
+.period-zh{font-style:normal;font-size:10px;margin-left:3px}
+.compact-role-row{gap:14px}
+.compact-role-row .period{font-size:10.5px;line-height:1.8}
+.employment-position .compact-role-zh{margin-top:0}
+.background-entry{margin-bottom:25px}
+.paper-labels{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 8px}
+.paper-labels:empty{display:none}
+.author-role{margin-left:0;font-size:10px;line-height:1.7;padding:1px 7px}
+.paper-status{font-size:10px;line-height:1.7;color:var(--green)}
+.paper-title,.featured .paper-title{font-size:17px;line-height:1.55;margin-bottom:5px}
+.paper-title-zh{font-size:13px;line-height:1.8;color:#42594d;margin:0 0 9px}
+.paper-authors{line-height:1.75;margin-bottom:10px}
+.paper-summary{font-size:13px;line-height:1.85;margin:10px 0 0}
+.paper-summary-zh{font-size:12px;line-height:1.85;color:#68756c;margin:5px 0 0}
+.expertise{font-size:10px;line-height:1.7;margin-top:11px}
+.expertise-zh,.caption-zh{display:block;margin-top:3px}
+.expertise-zh{color:#8a6d51}
+.paper-figure .caption-zh{font-size:10px;line-height:1.65;color:#718071}
+.badge{font-size:10px;line-height:1.8;padding:3px 9px}
+.label-zh{font-size:inherit;white-space:nowrap}
+.paper-actions{gap:20px}
+.paper-actions .text-link{margin-top:12px}
+.patent-list-entry{padding-top:18px;padding-bottom:18px}
+.patent-list-entry::before{top:21px}
+.patent-list-title{font-size:14px;line-height:1.7}
+.patent-title-zh{font-size:12px;line-height:1.8;color:#506357;margin:1px 0 5px}
+.patent-list-reference{line-height:1.8;row-gap:7px}
+.patent-inline-partner{gap:6px}
+.award-en,.award-zh{display:block}
+.award-en{font-size:13px;line-height:1.85}
+.award-zh{font-size:12px;line-height:1.8;color:var(--muted);margin-top:5px}
+.award-list li{padding-top:18px;padding-bottom:18px}
+.award-list li::before{top:21px}
+.more-items>summary{font-size:12px;padding:15px 19px}
+.more-count{font-size:11px}

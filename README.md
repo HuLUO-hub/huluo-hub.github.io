@@ -1,6 +1,6 @@
 # Hu Luo 个人学术主页
 
-适用于 `huluo-hub.github.io` 的单页学术 CV 网站。保留暖白与深绿配色，采用固定桌面版式，无菜单栏、手机专用布局和 CV 下载入口。排列顺序：个人介绍（融合研究兴趣）→ News（新闻）→ 教育、任职与工作经历 → 论文与稿件 → 专利 → 奖励。学校采用中英文名称；五个机构均保留标志，具体素材出处见来源说明。
+适用于 `huluo-hub.github.io` 的单页学术 CV 网站。保留暖白与深绿配色，采用固定桌面版式，无菜单栏、手机专用布局和 CV 下载入口。排列顺序：个人介绍（融合研究兴趣）→ News（新闻）→ 教育、任职与工作经历 → 论文与稿件 → 专利 → 奖励。个人简介、学位／职位、论文与专利题名及状态、奖励均提供中英文；五个机构均保留标志，具体素材出处见来源说明。
 
 教育与经历区上方为横向 Employment，突出北京大学当前博士后任职，展示学校、职位、学院和起始月份；下方为 Education 与 Experience 左右两栏，显示机构、学位／职位及精确到月份的时间。此区域不再显示 Details 展开入口或长篇说明。复旦使用蓝色矢量校徽，西交使用红色透明底校徽，具体素材来源见 `ASSET_SOURCES.md`。
 
@@ -82,3 +82,14 @@ GitHub Pages 工作流已配置，但尚未在远程仓库运行。网站没有�
 
 官方发布说明：https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
 
+
+
+## 双语内容与排版维护（2026.12）
+
+- `intro_paragraphs` / `intro_paragraphs_zh`：英文简介与对应中文，按段配对显示。
+- 教育与经历的 `role_zh`：中文学位或职位；日期统一精确到月份，`Present` 显示为 `Present 至今`。
+- 论文与专利的 `title_zh`：中文阅读译文；论文还可填写 `summary_zh`、`expertise_zh` 和 `image_caption_zh`。
+- `publication_status_zh` 与 `patent_status_zh` 分别管理状态译文；专利的 Published 对应“已公开”，论文的 Published 对应“已发表”。大修与审稿状态按原始记录分别展示。
+- `awards_zh` 以原英文奖励条目为键，保存中文译文，不改变原奖励记录及排序。
+- 中文题名和奖励译文基于本网站已有英文记录整理，供双语阅读；不作为官方中文名称或新的书目／专利状态核验。作者、编号、原文链接、年份及成果顺序保持原记录。
+- Employment 保持置顶横排，Education 与 Experience 保持下方双栏；经历区没有 Details。组织标识为靠左叠放的半透明底图，高度 36px、宽度按比例；学校校徽为 36 × 36px。

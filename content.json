@@ -9,18 +9,20 @@
   "profile": {
     "page_title": "Hu Luo | Academic Homepage",
     "page_description": "Hu Luo, a postdoctoral researcher at the School of Advanced Manufacturing and Robotics, Peking University, working on tactile sensing, multidimensional force estimation, and embodied intelligence.",
-    "top_label": "ACADEMIC PROFILE",
-    "research_tagline": "BIOMEDICAL ENGINEERING · TACTILE SENSING",
+    "top_label": "ACADEMIC PROFILE · 学术主页",
+    "research_tagline": "TACTILE SENSING · ROBOTICS · BIOMECHANICS",
     "role": "Postdoctoral Researcher",
     "affiliation": "Peking University",
     "affiliation_zh": "北京大学",
     "portrait": "assets/phpto.png",
-    "portrait_alt": "Portrait of Hu Luo"
+    "portrait_alt": "Portrait of Hu Luo",
+    "research_tagline_zh": "触觉感知 · 机器人 · 生物力学",
+    "role_zh": "博士后研究员"
   },
   "intro_paragraphs": [
-    "I am a postdoctoral researcher at **Peking University**, in the **School of Advanced Manufacturing and Robotics**, focusing on **vision-based tactile sensing and multidimensional force measurement** for gait analysis and robotics. I received my bachelor's degree from **Xi'an Jiaotong University** in July 2021. Beyond academia, I founded **Medical and Engineering Innovators (医工学人)** in March 2022, a nonprofit community promoting interdisciplinary knowledge sharing across medicine and engineering.",
-    "My doctoral research at **Fudan University** covered **vision-based tactile sensor development, deep-learning-based force decoupling, sensing-feature analysis, performance benchmarking, and scalable calibration through transfer learning and knowledge distillation**. I have further extended these advances to **wearable sensing systems and large-area force platforms** for dynamic gait analysis. Since 2024, I have collaborated with **ANTA Sports** on sports biomechanics and human movement assessment. Since July 2025, I have helped establish **NeoteAI**, translating tactile sensing technologies into embodied robotics and leading the development and launch of multiple tactile sensing products for robotic hands.",
-    "My current research interests center on **tactile perception and embodied intelligence**, particularly integrating tactile sensing with learning-based robotic manipulation and control. I am especially interested in **healthcare robotics**, including robotic ultrasound, rehabilitation, and assistive manipulation, where tactile feedback can enable more intelligent, adaptive, and reliable physical interactions."
+    "I am a postdoctoral researcher in the **School of Advanced Manufacturing and Robotics at Peking University**. My work connects **vision-based tactile sensing, multidimensional force measurement, and robot interaction**. I trained in Biomedical Engineering at **Fudan University** (Ph.D.) and **Xi’an Jiaotong University** (bachelor’s degree).",
+    "My research spans sensor design, force decoupling, calibration, and validation, with applications in **robotic manipulation, wearable sensing, and gait biomechanics**. I co-founded **NeoteAI** to translate tactile sensing into robotic products, founded **Medical and Engineering Innovators**, and collaborate with **ANTA Sports** on human movement assessment.",
+    "I am interested in **tactile perception for embodied intelligence and healthcare robotics**, including force-aware manipulation, robotic ultrasound, rehabilitation, and assistive systems."
   ],
   "section_titles": {
     "education": "Education",
@@ -30,20 +32,25 @@
     "background_more": "More about education, employment & experience",
     "background_less": "Hide details",
     "publications": "Publications",
-    "publications_label": "ACADEMIC OUTPUT",
-    "publications_intro": "Selected works, followed by ongoing research and collaborations.",
+    "publications_label": "ACADEMIC OUTPUT · 学术成果",
+    "publications_intro": "Research in tactile sensing, robotics, and biomechanics.",
     "patents": "Patents",
-    "patents_label": "INVENTIONS",
-    "patents_intro": "From optical sensing hardware to force estimation and practical deployment.",
+    "patents_label": "INVENTIONS · 技术发明",
+    "patents_intro": "Sensing hardware, force estimation, and practical deployment.",
     "awards": "Awards",
-    "awards_label": "RECOGNITION",
-    "publications_more": "More publications",
+    "awards_label": "RECOGNITION · 荣誉",
+    "publications_more": "More publications · 更多论文与稿件",
     "patents_more": "More patents",
-    "awards_more": "More awards",
-    "show_fewer": "Show fewer",
-    "additional_entries": "{count} additional entries",
+    "awards_more": "More awards · 更多奖励",
+    "show_fewer": "Show fewer · 收起",
+    "additional_entries": "{count} more · 另 {count} 项",
     "employment": "Employment",
-    "employment_zh": "任职经历"
+    "employment_zh": "任职经历",
+    "publications_zh": "论文与稿件",
+    "publications_intro_zh": "视触觉感知、机器人与生物力学研究",
+    "patents_zh": "专利",
+    "patents_intro_zh": "传感硬件、力估计与技术应用",
+    "awards_zh": "奖励与荣誉"
   },
   "display": {
     "initial_items": 10,
@@ -60,7 +67,8 @@
       "institution_zh": "复旦大学",
       "logo": "assets/logos/fudan-blue.svg",
       "logo_kind": "seal",
-      "url": "https://www.fudan.edu.cn/"
+      "url": "https://www.fudan.edu.cn/",
+      "role_zh": "生物医学工程博士"
     },
     {
       "period": "2017.09 — 2021.07",
@@ -71,7 +79,8 @@
       "institution_zh": "西安交通大学",
       "logo": "assets/logos/xjtu-red.png",
       "logo_kind": "seal",
-      "url": "https://www.xjtu.edu.cn/"
+      "url": "https://www.xjtu.edu.cn/",
+      "role_zh": "生物医学工程学士"
     }
   ],
   "experience": [
@@ -85,7 +94,8 @@
       "logo": "assets/logos/neoteai.svg",
       "logo_kind": "word-logo",
       "url": "https://neoteai.com/",
-      "intro": "NeoteAI develops tactile sensing hardware and embodied intelligence technologies for robotic manipulation."
+      "intro": "NeoteAI develops tactile sensing hardware and embodied intelligence technologies for robotic manipulation.",
+      "role_zh": "联合创始人、触觉事业部技术顾问"
     },
     {
       "period": "2022.03 — Present",
@@ -97,7 +107,8 @@
       "logo": "assets/logos/mei.png",
       "logo_kind": "word-logo",
       "url": "https://yigongxueren.com/",
-      "intro": "A nonprofit academic organization connecting students, clinicians, researchers and industry professionals across medicine and engineering."
+      "intro": "A nonprofit academic organization connecting students, clinicians, researchers and industry professionals across medicine and engineering.",
+      "role_zh": "创始人、负责人"
     }
   ],
   "publications": [
@@ -112,12 +123,12 @@
       "selected": true,
       "authors": "Luo, H., Zhang, X., Xu, Y., Yu, J., Ma, X., Chen, W.-M",
       "display_venue": "IEEE Sensors Journal · 24(7), 11723–11733 · 2024",
-      "summary": "Introduced vision-based tactile sensing to plantar force measurement, enabling spatially distributed measurement of normal and shear forces through a compliant interface and advancing sensing methods and instrumentation for gait kinetics assessment.",
+      "summary": "Developed a compliant vision-based platform to measure distributed plantar pressure and shear forces during gait, connecting tactile sensor design with biomechanical assessment.",
       "expertise": "Vision-based tactile sensing · Gait kinetics assessment · Compliant sensing interfaces",
       "image": "assets/research/Platform.jpg",
       "image_alt": "Conceptual cutaway of a flexible optical sensor: contact deforms a particle-containing layer observed by a camera.",
       "first_author": true,
-      "image_caption": "The world’s first platform for detecting multidimensional distributed forces during gait, based on the principle of vision-based tactile sensing.",
+      "image_caption": "Distributed plantar pressure and shear sensing.",
       "author_position": 1,
       "author_role": "first",
       "url": "https://doi.org/10.1109/JSEN.2024.3361018",
@@ -144,7 +155,11 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "用于评估步态中局部足底压力与剪应力的新型柔性多维力平台",
+      "summary_zh": "构建柔性视触觉平台，测量步态过程中的足底压力与剪切力分布，将触觉传感器设计与生物力学评估相结合。",
+      "image_caption_zh": "足底压力与剪切力分布感知",
+      "expertise_zh": "视触觉感知 · 步态动力学 · 柔性传感界面"
     },
     {
       "id": 3,
@@ -157,12 +172,12 @@
       "selected": true,
       "authors": "Luo, H., Xu Y, Huang Q, et al",
       "display_venue": "IEEE Transactions on Instrumentation and Measurement · 74, 1–16 · 2025",
-      "summary": "Established a comprehensive evaluation framework for vision-based multidimensional force platforms, covering linearity, accuracy, contact area, spatial force distributions, and response time. Benchmarked eight deep-learning models and compared their performance with commercial force measurement systems.",
+      "summary": "Established five evaluation dimensions—linearity, accuracy, contact area, force distribution, and response time—and benchmarked eight deep-learning models against commercial measurement systems.",
       "expertise": "Benchmark design · Biomechanical validation",
       "image": "assets/research/Benchmark.png",
       "image_alt": "Conceptual evaluation pipeline: eight models, force-specific measurement criteria, foot phantom and gait validation.",
       "first_author": true,
-      "image_caption": "A novel evaluation metric system—distinct from those used for traditional force sensors—for a plantar multidimensional force detection platform based on vision-based tactile sensing principles.",
+      "image_caption": "Multidimensional evaluation of tactile force platforms.",
       "author_position": 1,
       "author_role": "first",
       "url": "https://doi.org/10.1109/TIM.2025.3633303",
@@ -189,7 +204,11 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "面向动态步态分析的多维力平台深度学习解耦方法定量基准评估",
+      "summary_zh": "建立线性度、准确性、接触面积、力分布及响应时间五维评估体系，比较八种深度学习模型，并与商业测量系统对照。",
+      "image_caption_zh": "视触觉测力平台的多维评估",
+      "expertise_zh": "基准设计 · 生物力学验证"
     },
     {
       "id": 2,
@@ -202,12 +221,12 @@
       "selected": true,
       "authors": "Luo, H., Ma Y, Wang Z, et al",
       "display_venue": "Pattern Recognition · 172, 112327 · 2026",
-      "summary": "Systematically evaluated five visual representations for multidimensional force decoupling. Raw images proved more effective for normal force estimation, while optical flow better captured shear forces. A dual-branch multimodal fusion network was developed to leverage their complementary strengths.",
+      "summary": "Compared five sensing representations and developed a dual-branch fusion network: raw images better supported normal-force estimation, while optical flow better captured shear forces.",
       "expertise": "Sensing representations · Multimodal model design",
       "image": "assets/research/Features.png",
       "image_alt": "Conceptual two-branch diagram combining directional and grayscale image features for pressure and shear estimation.",
       "first_author": true,
-      "image_caption": "Different features of a multidimensional force detection platform based on vision-based tactile sensing exhibit varying capabilities for forces decoupling.",
+      "image_caption": "Complementary visual features for force decoupling.",
       "author_position": 1,
       "author_role": "first",
       "url": "https://doi.org/10.1016/j.patcog.2025.112327",
@@ -234,7 +253,11 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "不同感知特征对深度学习多维力平台性能的影响",
+      "summary_zh": "比较五类感知表征，并构建双分支融合网络：原始图像更有利于法向力估计，光流更能表征剪切力。",
+      "image_caption_zh": "用于力解耦的互补视觉特征",
+      "expertise_zh": "感知表征 · 多模态模型设计"
     },
     {
       "id": 5,
@@ -254,8 +277,8 @@
       "project_url": "",
       "image": "assets/research/publication-5.jpeg",
       "image_alt": "Deep-learning-based decoupling for three-dimensional plantar force detection during gait.",
-      "image_caption": "Deep-learning-based decoupling for three-dimensional plantar force detection during gait.",
-      "summary": "Investigated deep-learning-based decoupling of three-dimensional plantar forces for gait analysis. The study focuses on estimating normal and shear force components from vision-based sensing data, supporting multidimensional assessment of foot–ground interactions.",
+      "image_caption": "Deep-learning-based three-dimensional plantar force estimation.",
+      "summary": "Studied deep-learning-based estimation of normal and shear plantar forces from visual sensing data for multidimensional gait assessment.",
       "expertise": "Deep learning · Force decoupling · Gait analysis",
       "show_details": true,
       "presentation": "detailed",
@@ -279,7 +302,11 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "面向人体步态三维足底力检测的深度学习解耦方法",
+      "summary_zh": "研究基于视觉感知数据的深度学习足底法向力与剪切力估计，支持多维步态评估。",
+      "image_caption_zh": "基于深度学习的三维足底力估计",
+      "expertise_zh": "深度学习 · 力解耦 · 步态分析"
     },
     {
       "id": 4,
@@ -299,8 +326,8 @@
       "project_url": "",
       "image": "assets/research/plantar-platform-figure1.png",
       "image_alt": "Vision-based plantar force platform: device structure and sensing principle (Figure 1).",
-      "image_caption": "Vision-based plantar force platform: device structure and sensing principle.",
-      "summary": "Presented a vision-based force platform for assessing multidimensional plantar stresses in the diabetic foot. The work combines optical sensing with deep-learning-based force decoupling to characterize normal and shear loading at the foot–ground interface.",
+      "image_caption": "Plantar force platform: structure and sensing principle.",
+      "summary": "Combined optical sensing and deep-learning-based force decoupling to assess normal and shear loading at the foot–ground interface in diabetic-foot biomechanics.",
       "expertise": "Optical sensing · Plantar biomechanics · Force decoupling",
       "show_details": true,
       "presentation": "detailed",
@@ -324,7 +351,11 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "用于评估糖尿病足多维足底应力的新型测力平台：基于深度学习的解耦方法",
+      "summary_zh": "结合光学感知与深度学习力解耦，评估糖尿病足生物力学中的足地法向与剪切载荷。",
+      "image_caption_zh": "足底测力平台：结构与感知原理",
+      "expertise_zh": "光学感知 · 足底生物力学 · 力解耦"
     },
     {
       "id": 7,
@@ -344,7 +375,7 @@
       "project_url": "",
       "image": "assets/research/publication-7.jpg",
       "image_alt": "Dynamic point-cloud tracking of small joint motion, evaluated against a high-precision robotic reference.",
-      "image_caption": "Dynamic point-cloud tracking of small joint motion, evaluated against a high-precision robotic reference.",
+      "image_caption": "Point-cloud motion tracking with a robotic reference.",
       "summary": "",
       "expertise": "",
       "show_details": false,
@@ -369,7 +400,9 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "基于动态点云的小关节节段运动追踪：以高精度机器人系统为参照的准确性与可靠性评估",
+      "image_caption_zh": "以机器人为参照的点云运动追踪"
     },
     {
       "id": 6,
@@ -389,7 +422,7 @@
       "project_url": "",
       "image": "assets/research/tibial-plafond-figure4.jpg",
       "image_alt": "Measurement of anterior and posterior tibial plafond diameters (Figure 4).",
-      "image_caption": "Measurement of anterior and posterior tibial plafond diameters.",
+      "image_caption": "Quantitative measurement of tibial plafond morphology.",
       "summary": "",
       "expertise": "",
       "show_details": false,
@@ -414,7 +447,9 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "基于计算机断层扫描的胫骨穹隆矢状面曲率定量分析",
+      "image_caption_zh": "胫骨穹隆形态的定量测量"
     },
     {
       "id": 10,
@@ -434,7 +469,7 @@
       "author_role": "other",
       "image": "assets/research/seeing-touch-method.png",
       "image_alt": "Tactile motion correlation and the modality-aware visuo-tactile policy.",
-      "image_caption": "Tactile motion correlation and the modality-aware visuo-tactile policy.",
+      "image_caption": "Tactile motion correlation for visuo-tactile policy learning.",
       "summary": "",
       "expertise": "",
       "show_details": false,
@@ -459,7 +494,9 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "Seeing Touch from Motion：基于触觉运动关联的统一模态感知视触觉策略",
+      "image_caption_zh": "面向视触觉策略学习的触觉运动关联"
     },
     {
       "id": 8,
@@ -479,7 +516,7 @@
       "author_role": "other",
       "image": "assets/research/ocra-framework.png",
       "image_alt": "OCRA: object-centric 3D reconstruction, tactile pretraining and policy deployment.",
-      "image_caption": "OCRA: object-centric 3D reconstruction, tactile pretraining and policy deployment.",
+      "image_caption": "Object-centric learning with 3D and tactile priors.",
       "summary": "",
       "expertise": "",
       "show_details": false,
@@ -504,7 +541,9 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "OCRA：融合三维与触觉先验的物体中心学习，实现人到机器人的动作迁移",
+      "image_caption_zh": "融合三维与触觉先验的物体中心学习"
     },
     {
       "id": 9,
@@ -524,7 +563,7 @@
       "project_url": "",
       "image": "assets/research/publication-9.png",
       "image_alt": "A tactile-sensing ankle-foot prosthesis for reflexive toe-gripping control under unexpected perturbations.",
-      "image_caption": "A tactile-sensing ankle-foot prosthesis for reflexive toe-gripping control under unexpected perturbations.",
+      "image_caption": "Tactile feedback for reflexive prosthetic toe control.",
       "summary": "",
       "expertise": "",
       "show_details": true,
@@ -549,7 +588,9 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "具备触觉感知能力的仿生踝足假肢：应对突发扰动的足趾抓握反射控制",
+      "image_caption_zh": "用于假肢足趾反射控制的触觉反馈"
     },
     {
       "id": 13,
@@ -569,7 +610,7 @@
       "project_url": "",
       "image": "assets/research/publication-13.jpeg",
       "image_alt": "Sim-to-real force estimation connecting nonlinear material modeling with physical tactile sensing.",
-      "image_caption": "Sim-to-real force estimation connecting nonlinear material modeling with physical tactile sensing.",
+      "image_caption": "From material simulation to real-world tactile force estimation.",
       "summary": "",
       "expertise": "",
       "ieee_document_id": "11746943",
@@ -606,7 +647,9 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "面向视触觉传感器空间分辨多维力估计的仿真到现实方法：从非线性材料建模到实际部署",
+      "image_caption_zh": "从材料仿真到真实触觉力估计"
     },
     {
       "id": 12,
@@ -619,7 +662,7 @@
       "selected": false,
       "authors": "Luo, H., Ma Y, Wang Z, et al",
       "display_venue": "IEEE Transactions on Instrumentation and Measurement",
-      "summary": "Developed an efficient calibration framework for mass-produced vision-based tactile sensors. Transfer learning reduces calibration demands across sensor units, while knowledge distillation enables lightweight force estimation models for practical deployment.",
+      "summary": "Combined transfer learning and knowledge distillation to reduce calibration demands across sensor units and enable lightweight force estimation for deployment.",
       "key_manuscript": true,
       "first_author": true,
       "author_position": 1,
@@ -652,7 +695,10 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "融合迁移学习与知识蒸馏的量产视触觉传感器超高效力标定模型",
+      "summary_zh": "融合迁移学习与知识蒸馏，降低不同传感器之间的标定需求，支持轻量化力估计与部署。",
+      "expertise_zh": "迁移学习 · 知识蒸馏 · 传感器标定"
     },
     {
       "id": 11,
@@ -665,7 +711,7 @@
       "selected": false,
       "authors": "Luo, H., Wang Z, Wang F, et al",
       "display_venue": "IEEE Journal of Biomedical and Health Informatics",
-      "summary": "Developed a wearable vision-based sensing system for simultaneous plantar normal and shear force monitoring. Integrated deep-learning-based gait pattern recognition and edge computing to support continuous, real-time gait analysis.",
+      "summary": "Developed wearable vision-based sensing for plantar normal and shear forces, with deep-learning gait recognition and edge inference for continuous monitoring.",
       "key_manuscript": true,
       "first_author": true,
       "author_position": 1,
@@ -698,7 +744,10 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "基于人工智能力感知单元的智能步态模式与载荷监测系统",
+      "summary_zh": "构建足底法向力与剪切力可穿戴视触觉系统，结合深度学习步态识别与边缘推理，实现连续监测。",
+      "expertise_zh": "可穿戴感知 · 步态识别 · 边缘计算"
     },
     {
       "id": 14,
@@ -718,7 +767,7 @@
       "project_url": "",
       "image": "assets/research/Tac_RAL.jpeg",
       "image_alt": "u-Tac: a biomimetic fingertip sensor for three-dimensional force detection in dexterous robotic hands.",
-      "image_caption": "u-Tac: a biomimetic fingertip sensor for three-dimensional force detection in dexterous robotic hands.",
+      "image_caption": "Biomimetic fingertip sensing for three-dimensional forces.",
       "summary": "",
       "expertise": "",
       "ieee_document_id": "11794156",
@@ -757,7 +806,9 @@
         "issue": "",
         "pages": "1–8",
         "article_number": ""
-      }
+      },
+      "title_zh": "u-Tac：赋予机器人灵巧手三维力检测能力的仿生指尖视触觉传感器",
+      "image_caption_zh": "用于三维力检测的仿生指尖传感"
     },
     {
       "id": 16,
@@ -770,7 +821,7 @@
       "selected": false,
       "authors": "Luo, H., Wang, F., Wang, Z., Huang, Q., Chen, H., Zeng, S., Zheng, Z., Li, J., Ma, X., Chen, W.-M",
       "display_venue": "Journal of Biomechanics",
-      "summary": "Developed a large-area vision-based force platform for spatially resolved pressure and shear stress measurement during dynamic foot–ground interactions. Validated the system through running and basketball movements under barefoot and shod conditions.",
+      "summary": "Developed a large-area vision-based platform for distributed pressure and shear stress, evaluated in running and basketball movements under barefoot and shod conditions.",
       "key_manuscript": true,
       "first_author": true,
       "author_position": 1,
@@ -803,7 +854,10 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "同步评估动态足地交互中压力与剪应力分布的视觉测力平台：概念验证研究",
+      "summary_zh": "构建大面积视觉测力平台，检测压力与剪应力分布，并在赤足及穿鞋条件下开展跑步与篮球动作评估。",
+      "expertise_zh": "分布式力感知 · 动态生物力学 · 运动评估"
     },
     {
       "id": 18,
@@ -848,7 +902,8 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "基于物理与结构约束的视触觉传感器标定，实现稳健的稠密力预测"
     },
     {
       "id": 17,
@@ -893,7 +948,8 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "机器人灵巧手中的微型指尖六轴视触觉传感：赋能扭转感知与操作"
     },
     {
       "id": 15,
@@ -938,7 +994,8 @@
         "issue": "",
         "pages": "",
         "article_number": ""
-      }
+      },
+      "title_zh": "GroundHand：以高精度手部标注重构第一视角操作数据采集"
     }
   ],
   "patents": [
@@ -949,7 +1006,8 @@
       "status": "Published",
       "inventor_rank": 1,
       "summary": "A flexible optical sensing interface combines a transparent silicone layer, embedded particles, illumination and an RGB camera. A neural network maps the observed deformation to force information, linking sensor construction with calibration for multidimensional tactile measurement.",
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "一种柔性高分辨率光学多维力触觉传感器及其制备方法"
     },
     {
       "title": "Multidimensional Force Decoupling Method and System, Storage Medium, and Computer Program Product",
@@ -964,7 +1022,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "多维力解耦方法、系统、存储介质及计算机程序产品"
     },
     {
       "title": "Distributed Force Estimation Method and System, Storage Medium, and Computer Program Product",
@@ -979,7 +1038,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "分布式力估计方法、系统、存储介质及计算机程序产品"
     },
     {
       "title": "A Visuotactile Sensor, Robotic Hand, and Tactile Perception and Manufacturing Methods Thereof",
@@ -994,7 +1054,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "视触觉传感器、机械手及其触觉感知与制造方法"
     },
     {
       "title": "Visuotactile Sensor, Robotic Hand, and Control Method Thereof",
@@ -1009,7 +1070,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "视触觉传感器、机械手及其控制方法"
     },
     {
       "title": "A Simulation Method and Apparatus for Visuotactile Sensors, Storage Medium, Program Product, and Computing Device",
@@ -1024,7 +1086,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "视触觉传感器仿真方法、装置、存储介质、程序产品及计算设备"
     },
     {
       "title": "A Tactile Perception Method and Apparatus for Visuotactile Sensors, Storage Medium, Program Product, and Computing Device",
@@ -1039,7 +1102,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "视触觉传感器触觉感知方法、装置、存储介质、程序产品及计算设备"
     },
     {
       "title": "A Data Acquisition Method, Apparatus, and System for Calibrating Visuotactile Sensors",
@@ -1054,7 +1118,8 @@
           "organization": "neoteai",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "用于视触觉传感器标定的数据采集方法、装置及系统"
     },
     {
       "title": "A Method, System, Computing Device, and Storage Medium for Inverse Estimation of Dynamic Pressure Distribution",
@@ -1069,7 +1134,8 @@
           "organization": "chengjie",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "动态压力分布反演方法、系统、计算设备及存储介质"
     },
     {
       "title": "A Model Deployment Method, Apparatus, Device, and Medium for Visuotactile Sensors",
@@ -1078,7 +1144,8 @@
       "status": "Published",
       "inventor_rank": 2,
       "summary": "This invention concerns the deployment of models for visuotactile sensors. It addresses the transition from a developed sensing model to its use in a working device, complementing my research on calibration and practical tactile inference.",
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "视触觉传感器模型部署方法、装置、设备及介质"
     },
     {
       "title": "A Contact Force Measurement and Condition Monitoring Method, Apparatus, Device, and Medium for Multidimensional Force Plates",
@@ -1087,7 +1154,8 @@
       "status": "Filed",
       "inventor_rank": 2,
       "summary": "This invention concerns contact force measurement and condition monitoring for multidimensional force plates. It complements my research on distributed force sensing and reliable visuotactile measurement systems.",
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "多维力板接触力测量与状态监测方法、装置、设备及介质"
     },
     {
       "title": "A Gait Analysis Method, Related Apparatus, and Computer Storage Medium",
@@ -1096,7 +1164,8 @@
       "status": "Published",
       "inventor_rank": 2,
       "summary": "This invention concerns a gait-analysis method and associated computing apparatus. It connects the interpretation of human movement with the sensing and analysis systems developed through my biomechanics research.",
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "步态分析方法、相关装置及计算机存储介质"
     },
     {
       "title": "A Prosthetic Toe Component with Ground Environment Sensing Capability and Fabrication Method Thereof",
@@ -1104,7 +1173,8 @@
       "number": "CN116211558B",
       "status": "Granted",
       "inventor_rank": 3,
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "具备地面环境感知能力的假肢足趾部件及其制备方法"
     },
     {
       "title": "A Human Tripping Risk Identification Method Based on Minimum Foot-to-Ground Distance Detection",
@@ -1112,7 +1182,8 @@
       "number": "CN115205973B",
       "status": "Granted",
       "inventor_rank": 8,
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "基于最小足地间距检测的人体绊倒风险识别方法"
     },
     {
       "title": "A Multi-Curvature Ankle Prosthesis",
@@ -1120,7 +1191,8 @@
       "number": "CN223653996U",
       "status": "Granted",
       "inventor_rank": 4,
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "一种多曲率踝关节假体"
     },
     {
       "title": "A Restrictive Ankle Prosthesis",
@@ -1128,7 +1200,8 @@
       "number": "CN222444445U",
       "status": "Granted",
       "inventor_rank": 6,
-      "partnerships": []
+      "partnerships": [],
+      "title_zh": "一种限制型踝关节假体"
     },
     {
       "title": "A Multidimensional Force Plate Assembly",
@@ -1142,7 +1215,8 @@
           "organization": "anta",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "一种多维力板组件"
     },
     {
       "title": "A Multidimensional Force Plate Assembly",
@@ -1156,7 +1230,8 @@
           "organization": "anta",
           "note": ""
         }
-      ]
+      ],
+      "title_zh": "一种多维力板组件"
     }
   ],
   "awards": [
@@ -1327,7 +1402,9 @@
       "image": "assets/news/n0-foundation.webp",
       "image_alt": "N₀-Foundation overview: TacUMI tactile hardware, NeoData, NeoReal and NeoSim.",
       "source_url": "https://research.neoteai.com/n0-foundation/",
-      "source_label": "Project"
+      "source_label": "Project",
+      "source_label_zh": "项目主页",
+      "date_label_zh": "2026年7月"
     },
     {
       "id": "waic-2025",
@@ -1341,7 +1418,9 @@
       "image": "assets/news/waic-2025-live.png",
       "image_alt": "Hands demonstrating a fingertip tactile sensor in a WAIC Live broadcast.",
       "source_url": "https://neoteai.com/news/22.html",
-      "source_label": "Company report"
+      "source_label": "Company report",
+      "source_label_zh": "公司报道",
+      "date_label_zh": "2025年7月"
     }
   ],
   "employment": [
@@ -1360,5 +1439,41 @@
       "logo_kind": "seal",
       "url": "https://www.pku.edu.cn/"
     }
-  ]
+  ],
+  "intro_paragraphs_zh": [
+    "现任**北京大学先进制造与机器人学院博士后研究员**，研究**视触觉传感、多维力测量与机器人交互**。博士、本科分别就读于复旦大学和西安交通大学，专业均为生物医学工程。",
+    "研究涵盖传感器设计、力解耦、标定与验证，面向**机器人操作、可穿戴感知和步态生物力学**。参与创立**上海新智**，推动触觉技术产品化；创办**医工学人**，并与**安踏**开展人体运动评估合作。",
+    "关注**触觉感知、具身智能与医疗机器人**，包括力感知操作、机器人超声、康复与辅助系统。"
+  ],
+  "publication_status_zh": {
+    "Published": "已发表",
+    "Accepted": "已接收",
+    "Major revision": "大修中",
+    "Minor revision": "小修中",
+    "Under review": "审稿中",
+    "In review": "审稿中",
+    "Submitted": "已投稿",
+    "Preprint": "预印本",
+    "In preparation": "准备中"
+  },
+  "patent_status_zh": {
+    "Published": "已公开",
+    "Granted": "已授权",
+    "Filed": "已申请"
+  },
+  "patent_labels_zh": {
+    "commercialized": "已转化",
+    "collaboration": "合作研发"
+  },
+  "awards_zh": {
+    "Silver Medal, International Exhibition of Inventions of Geneva, Geneva, Switzerland, Apr. 2026.": "日内瓦国际发明展银奖 · 瑞士日内瓦 · 2026.04",
+    "Best Student Oral Presentation Award, The 12th WACBE World Congress on Bioengineering, Changzhou, China, Jul. 2026.": "第十二届 WACBE 世界生物工程大会最佳学生口头报告奖 · 中国常州 · 2026.07",
+    "Outstanding Paper Award, The 14th National Conference on Biomechanics, Changchun, China, Aug. 2024.": "第十四届全国生物力学学术会议优秀论文奖 · 中国长春 · 2024.08",
+    "Li Ning Sportswear Innovation Award, The 1st World Congress on Sports Science and Technology (WCSST2025), The Hong Kong Polytechnic University, Hong Kong, China, Dec. 2025.": "首届世界运动科学与技术大会（WCSST 2025）李宁运动服装创新奖 · 香港理工大学，中国香港 · 2025.12",
+    "Silver Medal, The 6th China (Shanghai) International Exhibition of Inventions, Shanghai, China, Jun. 2023.": "第六届中国（上海）国际发明创新展览会银奖 · 中国上海 · 2023.06",
+    "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.": "上海人体运动生物力学与临床转化国际会议优秀口头报告奖 · 中国上海 · 2026.07",
+    "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, China, Jul. 2024.": "第九届全国大学生生物医学工程创新设计竞赛二等奖 · 中国 · 2024.07",
+    "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.": "2023 年高校发明选拔赛铜奖 · 中国上海 · 2023.06",
+    "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023.": "2023 年秋季上海市研究生医工交叉学术论坛优秀论文一等奖 · 中国上海 · 2023.09"
+  }
 }

@@ -16,8 +16,17 @@ def link(url,label,cls=''):
 def intro_text(text):
     # Only paired **bold** markers are supported; user HTML remains literal text.
     return re.sub(r'\*\*([^*\n]+)\*\*', r'<strong>\1</strong>', e(text))
-def section_head(number,label,title):
-    return f'<div class="section-heading"><span class="section-number">{number}</span><div><p class="eyebrow">{label}</p><h2>{title}</h2></div></div>'
+def zh_span(text,cls='translation'):
+    return f'<span class="{cls}" lang="zh-CN">{e(text)}</span>' if text else ''
+def bilingual_label(text,translation=''):
+    return e(text)+(f' {zh_span(translation,"label-zh")}' if translation else '')
+def period_text(text):
+    return e(text).replace('Present','Present '+zh_span('至今','period-zh'))
+def section_head(number,label,title,title_zh=''):
+    chinese=zh_span(title_zh,'section-title-zh')
+    return f'<div class="section-heading"><span class="section-number">{number}</span><div><p class="eyebrow">{label}</p><h2>{title}{chinese}</h2></div></div>'
+def section_intro(kind,count):
+    return f'<div class="section-intro"><div>{e(T[kind+"_intro"])}{zh_span(T.get(kind+"_intro_zh",""),"section-intro-zh")}</div><span class="collection-total">{count} entries · 项</span></div>'
 def institution(x):
     logo=f'<img src="{e(x["logo"])}" alt="{e(x["institution"])} logo" class="{e(x["logo_kind"])}">'
     if x['logo'].endswith('.svg'):
@@ -43,7 +52,7 @@ def institution_compact(x,background_logo=False):
     else:
         logo_element=f'<a class="compact-logo {e(x["logo_kind"])}" href="{e(x["url"])}" aria-label="{e(x["institution"])} official website">{logo}</a>'
     row_class='background-entry has-background-logo' if background_logo else 'background-entry'
-    return f'''<article class="{row_class}">{logo_element}<div class="background-entry-copy"><h3>{link(x['url'],e(x['institution']))}</h3>{chinese}<div class="compact-role-row"><p>{e(x['role'])}{role_zh}</p>{department}<span class="period">{e(x['period'])}</span></div></div></article>'''
+    return f'''<article class="{row_class}">{logo_element}<div class="background-entry-copy"><h3>{link(x['url'],e(x['institution']))}</h3>{chinese}<div class="compact-role-row"><p>{e(x['role'])}{role_zh}</p>{department}<span class="period">{period_text(x['period'])}</span></div></div></article>'''
 
 def employment_item(x):
     logo=f'<img src="{e(x["logo"],quote=True)}" alt="{e(x["institution"],quote=True)} logo">'
@@ -52,33 +61,39 @@ def employment_item(x):
     department=e(x['department'])
     if x.get('department_url'): department=link(x['department_url'],department)
     if x.get('department_zh'): department+=f'<span lang="zh-CN">{e(x["department_zh"])}</span>'
-    return f'''<article class="employment-entry">{link(x['url'],logo,'employment-logo')}<div class="employment-institution"><h3>{link(x['url'],e(x['institution']))}</h3>{chinese}</div><div class="employment-position"><p>{e(x['role'])}{role_zh}</p><div class="compact-department">{department}</div></div><span class="period">{e(x['period'])}</span></article>'''
+    return f'''<article class="employment-entry">{link(x['url'],logo,'employment-logo')}<div class="employment-institution"><h3>{link(x['url'],e(x['institution']))}</h3>{chinese}</div><div class="employment-position"><p>{e(x['role'])}{role_zh}</p><div class="compact-department">{department}</div></div><span class="period">{period_text(x['period'])}</span></article>'''
 def publication(p):
     url='https://doi.org/'+p['doi'] if p.get('doi') else p.get('url','')
     title=link(url,e(p['title'])) if url else e(p['title'])
     authors=re.sub(r'\bLuo,? H(?:\.|(?=[,\s]|$))',r'<strong class="author">\g<0></strong>',e(p['authors']))
-    actions=link(url,'Paper ↗','text-link') if url else ''
-    if p.get('project_url'): actions+=' '+link(p['project_url'],'Project ↗','text-link')
+    actions=link(url,'Paper · 原文 ↗','text-link') if url else ''
+    if p.get('project_url'): actions+=' '+link(p['project_url'],'Project · 项目 ↗','text-link')
     summary=f'<p class="paper-summary">{e(p["summary"])}</p>' if p.get('summary') else ''
+    if p.get('summary_zh'): summary+=f'<p class="paper-summary-zh" lang="zh-CN">{e(p["summary_zh"])}</p>'
     expertise=f'<p class="expertise">{e(p["expertise"])}</p>' if p.get('expertise') else ''
+    if p.get('expertise_zh'): expertise=expertise.replace('</p>',zh_span(p['expertise_zh'],'expertise-zh')+'</p>')
     display_image = p.get('selected', False) is True
     cls='featured' if display_image else 'compact'
-    role='First author' if p.get('first_author', False) else ''
+    role=bilingual_label('First author','第一作者') if p.get('first_author', False) else ''
+    status=bilingual_label(p['status'],D.get('publication_status_zh',{}).get(p['status'],''))
     if display_image:
         path=OUT/p['image']
         # Inline SVG avoids operating-system MIME differences during local preview.
         visual=path.read_text(encoding='utf-8').replace('<svg ',f'<svg role="img" aria-label="{e(p["image_alt"],quote=True)}" ',1) if path.suffix=='.svg' else f'<img src="{e(p["image"])}" alt="{e(p["image_alt"])}" loading="lazy">'
-        side=f'<figure class="paper-figure">{link(url,visual)}<figcaption>{e(p.get("image_caption", "Research schematic"))}</figcaption></figure>'
+        caption=e(p.get('image_caption','Research schematic'))+zh_span(p.get('image_caption_zh',''),'caption-zh')
+        side=f'<figure class="paper-figure">{link(url,visual) if url else visual}<figcaption>{caption}</figcaption></figure>'
     else:
         in_review = p.get("status", "").casefold() in {"major revision", "minor revision", "under review", "in review"}
         if in_review:
-            side='<div class="publication-meta"><span class="badge">In Review</span></div>'
+            side=f'<div class="publication-meta"><span class="badge">{status}</span></div>'
         else:
             year_label = f'<span>{e(str(p["year"]))}</span>' if p.get("year") is not None else ""
-            side=f'<div class="publication-meta">{year_label}<span class="badge">{e(p["status"])}</span></div>'
+            side=f'<div class="publication-meta">{year_label}<span class="badge">{status}</span></div>'
     author_line='' if p.get('key_manuscript') else f'<p class="paper-authors">{authors.rstrip(".")}.</p>'
     role_line=f'<span class="author-role">{role}</span>' if role else ''
-    return f'<li class="publication {cls}" data-id="{p["id"]}" data-status="{e(p["status"])}">{side}<div class="paper-content"><p class="paper-venue">{e(p["display_venue"])} {role_line}</p><h3 class="paper-title">{title}</h3>{author_line}{summary}{expertise}<div class="paper-actions">{actions}</div></div></li>'
+    status_line=f'<span class="paper-status">{status}</span>' if display_image else ''
+    chinese_title=f'<p class="paper-title-zh" lang="zh-CN">{e(p["title_zh"])}</p>' if p.get('title_zh') else ''
+    return f'<li class="publication {cls}" data-id="{p["id"]}" data-status="{e(p["status"])}">{side}<div class="paper-content"><p class="paper-venue">{e(p["display_venue"])}</p><div class="paper-labels">{role_line}{status_line}</div><h3 class="paper-title">{title}</h3>{chinese_title}{author_line}{summary}{expertise}<div class="paper-actions">{actions}</div></div></li>'
 
 def collection(items, renderer, kind, label):
     limit=D.get('display', {}).get(kind+'s_initial_items', LIMIT)
@@ -97,17 +112,23 @@ def news_item(item):
     title=link(item['url'],e(item['title']))
     actions=link(item['url'],'Read news · 阅读原文 ↗','text-link')
     if item.get('source_url'):
-        actions+=' '+link(item['source_url'],e(item['source_label'])+' ↗','text-link')
-    return f'''<article class="news-entry" data-news="{e(item['id'],quote=True)}">{visual}<div class="news-copy"><time class="news-date" datetime="{e(item['date'],quote=True)}">{e(item['date_label'])}</time><h3>{title}</h3><p class="news-title-zh" lang="zh-CN">{e(item['title_zh'])}</p><p class="news-summary">{e(item['summary'])}</p><p class="news-summary-zh" lang="zh-CN">{e(item['summary_zh'])}</p><div class="news-actions">{actions}</div></div></article>'''
+        actions+=' '+link(item['source_url'],bilingual_label(item['source_label'],item.get('source_label_zh',''))+' ↗','text-link')
+    date=e(item['date_label'])+zh_span(item.get('date_label_zh',''),'news-date-zh')
+    return f'''<article class="news-entry" data-news="{e(item['id'],quote=True)}">{visual}<div class="news-copy"><time class="news-date" datetime="{e(item['date'],quote=True)}">{date}</time><h3>{title}</h3><p class="news-title-zh" lang="zh-CN">{e(item['title_zh'])}</p><p class="news-summary">{e(item['summary'])}</p><p class="news-summary-zh" lang="zh-CN">{e(item['summary_zh'])}</p><div class="news-actions">{actions}</div></div></article>'''
 
 news=''
 if D.get('news'):
-    news_heading=section_head('01','RECENT UPDATES','News <span class="section-title-zh" lang="zh-CN">新闻</span>')
+    news_heading=section_head('01','RECENT UPDATES · 研究动态','News','新闻')
     news=f'<section class="cv-section news-section" id="news" aria-label="News 新闻">{news_heading}<div class="news-list">'+''.join(news_item(item) for item in D['news'])+'</div></section>'
 
-bio=''.join(f'<p class="hero-bio">{intro_text(p)}</p>' for p in D['intro_paragraphs'])
-wechat=f'<details class="wechat"><summary aria-label="Show WeChat QR code">WeChat <span aria-hidden="true">+</span></summary><div class="wechat-card"><img class="wechat-qr" src="{e(D.get("wechat_qr", "assets/wechat-qr.png"),quote=True)}" alt="WeChat QR code for {e(D["name"],quote=True)}" width="220" height="220"><span>Scan to connect on WeChat</span></div></details>'
-hero=f'''<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> {e(P["research_tagline"])}</p><h1>{e(D['name'])}</h1><p class="affiliation">{e(P["role"])} · {e(P["affiliation"])} <span lang="zh-CN">{e(P["affiliation_zh"])}</span></p>{bio}<div class="contact-links">{link('mailto:'+D['email'],e(D['email'])+' ↗')}{link(D['scholar'],'Google Scholar ↗')}{link(D['github'],'GitHub ↗')}{wechat}</div></div><figure class="portrait"><div class="portrait-frame"><img src="{e(P["portrait"],quote=True)}" alt="{e(P["portrait_alt"],quote=True)}" width="300" height="375"></div></figure></section>'''
+bio=''
+chinese_bio=D.get('intro_paragraphs_zh',[])
+for i,paragraph in enumerate(D['intro_paragraphs']):
+    chinese=f'<p class="hero-bio-zh" lang="zh-CN">{intro_text(chinese_bio[i])}</p>' if i<len(chinese_bio) else ''
+    bio+=f'<div class="bio-pair"><p class="hero-bio">{intro_text(paragraph)}</p>{chinese}</div>'
+wechat=f'<details class="wechat"><summary aria-label="Show WeChat QR code / 展示微信二维码">WeChat · 微信 <span aria-hidden="true">+</span></summary><div class="wechat-card"><img class="wechat-qr" src="{e(D.get("wechat_qr", "assets/wechat-qr.png"),quote=True)}" alt="WeChat QR code for {e(D["name"],quote=True)}" width="220" height="220"><span>Scan to connect · 扫码联系</span></div></details>'
+affiliation_zh=zh_span(P['affiliation_zh']+' · '+P.get('role_zh',''),'affiliation-zh')
+hero=f'''<section class="hero"><div class="hero-copy"><p class="eyebrow"><span class="dot"></span> {e(P["research_tagline"])}{zh_span(P.get("research_tagline_zh",""),"research-tagline-zh")}</p><h1>{e(D['name'])}</h1><p class="affiliation">{e(P["role"])} · {e(P["affiliation"])}{affiliation_zh}</p>{bio}<div class="contact-links">{link('mailto:'+D['email'],e(D['email'])+' ↗')}{link(D['scholar'],'Google Scholar · 学术主页 ↗')}{link(D['github'],'GitHub ↗')}{wechat}</div></div><figure class="portrait"><div class="portrait-frame"><img src="{e(P["portrait"],quote=True)}" alt="{e(P["portrait_alt"],quote=True)}" width="300" height="375"></div></figure></section>'''
 background_groups=[key for key in ('education','experience') if D.get(key)]
 background_columns=''.join(f'<div class="background-column" data-background="{key}"><h2>{e(T[key])} <span lang="zh-CN">{e(T[key+"_zh"])}</span></h2>'+''.join(institution_compact(x,background_logo=key=='experience') for x in D[key])+'</div>' for key in background_groups)
 employment_block=''
@@ -118,7 +139,7 @@ by_id={p['id']:p for p in D['publications']}
 assert len(by_id)==len(D['publications']), 'Publication IDs must be unique.'
 assert len(D['publication_order'])==len(by_id) and set(D['publication_order'])==set(by_id), 'publication_order must contain every publication ID exactly once.'
 ordered=[by_id[i] for i in D['publication_order']]
-publications=f'''<section class="cv-section" id="publications">{section_head('02',e(T['publications_label']),e(T['publications']))}<p class="section-intro">{e(T["publications_intro"])} <span class="collection-total">{len(ordered)} entries</span></p>{collection(ordered,publication,'publication','publications & manuscripts')}</section>'''
+publications=f'''<section class="cv-section" id="publications">{section_head('02',e(T['publications_label']),e(T['publications']),T.get('publications_zh',''))}{section_intro('publications',len(ordered))}{collection(ordered,publication,'publication','publications & manuscripts')}</section>'''
 
 def patent_partners(p):
     catalog=D.get('patent_organizations', {})
@@ -134,21 +155,26 @@ def patent_partners(p):
         identity=link(org['url'],identity,'patent-inline-org') if org.get('url') else f'<span class="patent-inline-org">{identity}</span>'
         label=labels.get(relationship, 'Commercialized' if relationship=='commercialized' else 'Collaboration')
         note=f'<span class="patent-partner-note">{e(item["note"])}</span>' if item.get('note') else ''
-        partners.append(f'<span class="patent-inline-partner {relationship}"><span>{e(label)}</span><span aria-hidden="true">·</span>{identity}{note}</span>')
+        label=bilingual_label(label,D.get('patent_labels_zh',{}).get(relationship,''))
+        partners.append(f'<span class="patent-inline-partner {relationship}"><span>{label}</span><span aria-hidden="true">·</span>{identity}{note}</span>')
     return ''.join(partners)
 
 def patent(p):
-    number=link('https://patents.google.com/patent/'+p['number']+'/en',e(p['number'])+' ↗','text-link') if p['number'].startswith('CN') else e('Application '+p['number'])
+    number=link('https://patents.google.com/patent/'+p['number']+'/en',e(p['number'])+' ↗','text-link') if p['number'].startswith('CN') else e('Application / 申请号 '+p['number'])
     inventors=e(p['inventors']).replace('Luo Hu','<strong class="author">Luo Hu</strong>')
-    return f'<li class="patent-list-entry" data-number="{e(p["number"],quote=True)}"><h3 class="patent-list-title">{e(p["title"])}</h3><p class="patent-list-inventors">{inventors}</p><div class="patent-list-reference"><span class="patent-number">{number}</span><span class="patent-list-status">{e(p["status"])}</span>{patent_partners(p)}</div></li>'
+    chinese_title=f'<p class="patent-title-zh" lang="zh-CN">{e(p["title_zh"])}</p>' if p.get('title_zh') else ''
+    status=bilingual_label(p['status'],D.get('patent_status_zh',{}).get(p['status'],''))
+    return f'<li class="patent-list-entry" data-number="{e(p["number"],quote=True)}"><h3 class="patent-list-title">{e(p["title"])}</h3>{chinese_title}<p class="patent-list-inventors">{inventors}</p><div class="patent-list-reference"><span class="patent-number">{number}</span><span class="patent-list-status">{status}</span>{patent_partners(p)}</div></li>'
 
 # Stable ordering keeps commercialized inventions first within one continuous list.
 patent_order=sorted(D['patents'],key=lambda p:not any(x['type']=='commercialized' for x in p.get('partnerships',[])))
 patent_list='<ol class="patent-compact-list" aria-label="Patent list">'+''.join(patent(p) for p in patent_order)+'</ol>'
-patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]))}<p class="section-intro">{e(T["patents_intro"])} <span class="collection-total">{len(D["patents"])} entries</span></p>{patent_list}</section>'
-awards=f'<section class="cv-section" id="awards">{section_head("04",e(T["awards_label"]),e(T["awards"]))}{collection(D["awards"],lambda x:f"<li>{e(x)}</li>","award","awards")}</section>'
+patents=f'<section class="cv-section" id="patents">{section_head("03",e(T["patents_label"]),e(T["patents"]),T.get("patents_zh",""))}{section_intro("patents",len(D["patents"]))}{patent_list}</section>'
+def award(text):
+    return f'<li><span class="award-en">{e(text)}</span>{zh_span(D.get("awards_zh",{}).get(text,""),"award-zh")}</li>'
+awards=f'<section class="cv-section" id="awards">{section_head("04",e(T["awards_label"]),e(T["awards"]),T.get("awards_zh",""))}{collection(D["awards"],award,"award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=logo-background-20261209"></head><body><a class="skip" href="#main">Skip to content</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1200"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=bilingual-20261209"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated / 更新 {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:
