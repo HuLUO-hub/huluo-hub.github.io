@@ -279,6 +279,7 @@
 #patents .more-items>summary{margin-left:0;margin-right:0;border-radius:3px;background:var(--wash);border-color:var(--edge)}
 
 /* Adapt the existing editorial layout to tablets without changing the desktop. */
+.mobile-article-art{display:none}
 @media screen and (max-width:1199px){
   body{min-width:0;overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .page-top,main,footer{width:calc(100% - 64px);max-width:1080px}
@@ -319,14 +320,15 @@
 
   .news-section{padding-bottom:22px}
   .news-banner{width:100%;margin-bottom:0}
-  .news-entry{grid-template-columns:minmax(0,1fr);gap:17px;padding:24px 0}
-  .news-figure{width:100%;max-width:480px;justify-self:center}
+  .news-entry{display:block;position:relative;isolation:isolate;padding:24px 0}
+  .news-figure{display:none}
+  .news-copy{position:relative;z-index:1}
   .news-date{font-size:11px;margin-bottom:8px}
   .news-date-zh{font-size:11px}
   .news-copy h3{font-size:19px;line-height:1.5}
   .news-title-zh{font-size:14px;line-height:1.8;margin:8px 0 13px}
-  .news-summary{font-size:14px;line-height:1.8}
-  .news-summary-zh{font-size:13.5px;line-height:1.85}
+  .news-summary{font-size:14px;line-height:1.8;color:#43594c}
+  .news-summary-zh{font-size:13.5px;line-height:1.85;color:#536159}
   .news-actions{gap:4px 22px;margin-top:7px}
   .news-actions .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-top:0}
 
@@ -365,14 +367,14 @@
   #publications .publication>.paper-content,
   #publications .publication>.paper-figure,
   #publications .publication>.publication-meta{grid-column:1}
-  #publications .publication .paper-figure{width:100%;max-width:100%;justify-self:center}
-  #publications .publication .paper-figure :is(img,svg){max-height:260px;object-fit:contain}
-  #publications .paper-figure figcaption{font-size:11px;margin-top:7px}
+  #publications .publication.featured{display:block;position:relative;isolation:isolate}
+  #publications .publication .paper-figure{display:none}
+  #publications .publication.featured>.paper-content{position:relative;z-index:1}
   #publications .publication-meta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:0;min-height:0;font-size:12px}
   #publications .paper-venue{font-size:12px;line-height:1.7}
   #publications .paper-title{font-size:17px;line-height:1.6;overflow-wrap:anywhere}
-  .paper-authors{font-size:13px;line-height:1.8}
-  .paper-summary{font-size:14px;line-height:1.8}
+  .paper-authors{font-size:13px;line-height:1.8;color:#536159}
+  .paper-summary{font-size:14px;line-height:1.8;color:#43594c}
   .expertise{font-size:11px;line-height:1.75}
   .paper-status,.author-role{font-size:11px}
   .paper-actions .text-link{display:inline-flex;align-items:center;min-height:44px;font-size:12px;margin-top:4px}
@@ -397,6 +399,11 @@
   .when-closed>span,.when-open>span{margin-left:8px;white-space:nowrap}
   footer{flex-direction:column;gap:4px;padding:23px 0 30px;margin-top:28px;font-size:12px}
   footer>a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
+
+  /* Figures sit behind the copy, like the organization wordmarks, without a separate row. */
+  .mobile-article-art{display:block;position:absolute;inset:52px 0 24px;z-index:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply}
+  .mobile-article-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center 70%}
+  #publications .mobile-article-art{inset:60px 0 28px;opacity:.12}
 }
 
 @media screen and (max-width:380px){

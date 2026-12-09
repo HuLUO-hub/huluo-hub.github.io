@@ -1,7 +1,9 @@
 """Build Hu Luo's single-page academic CV: python build.py."""
 import json, re
+from datetime import datetime
 from html import escape as e
 from pathlib import Path
+from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 D = json.loads((ROOT / 'content.json').read_text(encoding='utf-8'))
 OUT = ROOT / 'site'
@@ -12,6 +14,10 @@ LIMIT = D.get('display', {}).get('initial_items', 10)
 assert isinstance(LIMIT, int) and not isinstance(LIMIT, bool) and LIMIT > 0, 'initial_items must be a positive integer.'
 def link(url,label,cls=''):
     return f'<a class="{cls}" href="{e(url,quote=True)}">{label}</a>'
+
+def mobile_article_art(src):
+    # Decorative copy only: the original linked figure remains on desktop.
+    return f'<div class="mobile-article-art" aria-hidden="true"><img src="{e(src,quote=True)}" alt="" loading="lazy"></div>'
 
 def intro_text(text):
     # Only paired **bold** markers are supported; user HTML remains literal text.
@@ -87,7 +93,8 @@ def publication(p):
     author_line='' if p.get('key_manuscript') else f'<p class="paper-authors">{authors.rstrip(".")}.</p>'
     role_line=f'<span class="author-role">{role}</span>' if role else ''
     status_line=f'<span class="paper-status">{status}</span>' if display_image else ''
-    return f'<li class="publication {cls}" data-id="{p["id"]}" data-status="{e(p["status"])}">{side}<div class="paper-content"><p class="paper-venue">{e(p["display_venue"])}</p><div class="paper-labels">{role_line}{status_line}</div><h3 class="paper-title">{title}</h3>{author_line}{summary}{expertise}<div class="paper-actions">{actions}</div></div></li>'
+    background=mobile_article_art(p['image']) if display_image else ''
+    return f'<li class="publication {cls}" data-id="{p["id"]}" data-status="{e(p["status"])}">{background}{side}<div class="paper-content"><p class="paper-venue">{e(p["display_venue"])}</p><div class="paper-labels">{role_line}{status_line}</div><h3 class="paper-title">{title}</h3>{author_line}{summary}{expertise}<div class="paper-actions">{actions}</div></div></li>'
 
 def collection(items, renderer, kind, label):
     limit=D.get('display', {}).get(kind+'s_initial_items', LIMIT)
@@ -111,7 +118,7 @@ def news_item(item):
     if item.get('source_url'):
         actions+=' '+link(item['source_url'],bilingual_label(item['source_label'],item.get('source_label_zh',''))+' ↗','text-link')
     date=e(item['date_label'])+zh_span(item.get('date_label_zh',''),'news-date-zh')
-    return f'''<article class="news-entry" data-news="{e(item['id'],quote=True)}">{visual}<div class="news-copy"><time class="news-date" datetime="{e(item['date'],quote=True)}">{date}</time><h3>{title}</h3><p class="news-title-zh" lang="zh-CN">{e(item['title_zh'])}</p><p class="news-summary">{e(item['summary'])}</p><p class="news-summary-zh" lang="zh-CN">{e(item['summary_zh'])}</p><div class="news-actions">{actions}</div></div></article>'''
+    return f'''<article class="news-entry" data-news="{e(item['id'],quote=True)}">{mobile_article_art(item['image'])}{visual}<div class="news-copy"><time class="news-date" datetime="{e(item['date'],quote=True)}">{date}</time><h3>{title}</h3><p class="news-title-zh" lang="zh-CN">{e(item['title_zh'])}</p><p class="news-summary">{e(item['summary'])}</p><p class="news-summary-zh" lang="zh-CN">{e(item['summary_zh'])}</p><div class="news-actions">{actions}</div></div></article>'''
 
 news=''
 if D.get('news'):
@@ -171,7 +178,11 @@ def award(text):
     return f'<li><span class="award-en">{e(text)}</span>{zh_span(D.get("awards_zh",{}).get(text,""),"award-zh")}</li>'
 awards=f'<section class="cv-section" id="awards">{section_head(T["awards"])}{collection(D["awards"],award,"award","awards")}</section>'
 description=P['page_description']
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=mobile-20261210"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><div class="page-top"><span>{e(D["name"].upper())}</span><span>{e(P["top_label"])}</span></div><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>© 2026 {e(D['name'])} · Updated / 更新 {e(D['updated'])}</span>{link('mailto:'+D['email'],e(D['email'])+' ↗')}</footer><script src="assets/news-ribbon.js?v=20261209" defer></script></body></html>'''
+# Every build stamps the actual update month in English, using the owner's time zone.
+updated_at=datetime.now(ZoneInfo('Asia/Shanghai'))
+month_names=('January','February','March','April','May','June','July','August','September','October','November','December')
+updated_label=f'{month_names[updated_at.month-1]} {updated_at.year}'
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=mobile-watermark-20261210"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script></body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:
