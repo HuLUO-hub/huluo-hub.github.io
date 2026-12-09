@@ -270,9 +270,9 @@
 #awards .award-list li::before{color:var(--chapter);width:29px;height:29px;border:1px solid var(--edge);background:var(--wash);border-radius:50%;display:grid;place-items:center;font-size:12px;top:21px}
 
 
-/* News ribbon shares the introduction text measure. */
+/* News ribbon ends at the right edge of the first English headline. */
 .news-section{border-top:0;padding-top:0}
-.news-banner{width:min(100%,var(--intro-measure));height:34px;display:flex;align-items:center;padding:0 28px 0 18px;margin:0 0 7px;background:#e53935;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
+.news-banner{width:min(100%,var(--news-ribbon-width,785px));height:34px;display:flex;align-items:center;padding:0 28px 0 18px;margin:0 0 7px;background:#e53935;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%)}
 .news-banner h2{font:400 24px/1 var(--serif);color:#fff;letter-spacing:0}
 
 /* Patent expansion mirrors the publication control, without count badges. */
