@@ -15,12 +15,12 @@ Added on 9 December 2026. The News section follows the introduction and retains 
 ## WAIC 2025
 
 - Requested news link: https://mp.weixin.qq.com/s/sJc0S1wBGQFor29Jdd8FDA
-- Official company report and image source: https://neoteai.com/news/22.html
+- Official company report: https://neoteai.com/news/22.html
 - Supporting event report: https://www.jingan.gov.cn/rmtzx/003001/20250731/731c9840-1338-4b60-bdde-476f39a6e068.html?type=2
 - The card displays July 2025, the event month, rather than the company website's later article publication date.
-- Local image: `site/assets/news/waic-2025.png`
-- Original image: https://neoteai.com/uploads/ueditor/20260521/e2dc0d4d265d5cfe8a7ebbdb20102a15.png
-- Credit: NeoteAI, official WAIC 2025 company report, second image. The image is unmodified and displayed without cropping.
+- Local image: `site/assets/news/waic-2025-live.png`
+- Source: image supplied by Hu Luo on 9 December 2026 to replace the original booth photo. The screenshot carries the WAIC LIVE mark and shows a fingertip tactile sensor demonstration.
+- The supplied image is used without alterations or cropping; its original branding remains visible.
 - The description covers adaptive visuotactile sensing and demonstrations of fragile-object handling, as reported by the company.
 
-The supplied WeChat pages required verification during retrieval. Their contents and publication timestamps were not directly read. Descriptions and images were instead verified against the official project/company sources above; the primary News links remain the exact WeChat URLs supplied by the user.
+The supplied WeChat pages required verification during retrieval. Their contents and publication timestamps were not directly read. Descriptions were instead verified against the official project/company sources above; the N₀-Foundation image comes from the project page and the WAIC image is user-supplied; the primary News links remain the exact WeChat URLs supplied by the user.
