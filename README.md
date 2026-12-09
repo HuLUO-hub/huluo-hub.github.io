@@ -125,5 +125,5 @@ Publications、Patents、Awards 仅显示英文栏目名，不显示副标题、
 - 所有屏幕均移除顶部 HU LUO / ACADEMIC PROFILE 细栏，主体姓名和联系方式保留。
 - 页脚仅显示 `Updated December 2026` 这样的英文月份与年份，不再显示姓名、版权前缀、中文“更新”或邮箱。
 - `build.py` 在每次构建发布时按 Asia/Shanghai 时区自动生成更新时间；无需手动维护 `content.json` 的历史 `updated` 字段，访问页面本身不会改变日期。
-- 手机 News 图片透明度为 14%，Publications 为 12%，放在对应条目文字后方；底图不接收点击、不进入键盘焦点或读屏，原图链接仅在桌面显示。
+- 手机采用用户选定的 B 档：News、Publications 配图和 Experience 的 NeoteAI／医工学人 Logo 均为 30% 不透明度，统一由 `--mobile-art-opacity` 控制，放在对应条目文字后方；底图不接收点击、不进入键盘焦点或读屏，原图链接仅在桌面显示。
 - 论文标题、作者、状态、简介以及新闻文字均完整保留；手机叠图区域适当加深正文颜色以保证可读性。

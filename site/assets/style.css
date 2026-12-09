@@ -296,6 +296,7 @@
 
 /* Phone layout: readable copy, complete figures, and generous touch controls. */
 @media screen and (max-width:700px){
+  :root{--mobile-art-opacity:.30}
   html{scroll-padding-top:20px}
   .page-top,main,footer{width:calc(100% - 40px)}
   .page-top{padding:20px 0 16px;font-size:9px;letter-spacing:1px;gap:12px}
@@ -357,7 +358,7 @@
   .compact-role-row .period,.employment-entry>.period{font-size:12px;white-space:normal}
   .period-zh{font-size:11px}
   [data-background="experience"]{border-top:1px solid var(--rule);padding-top:22px}
-  .experience-logo-watermark{max-width:100%}
+  .experience-logo-watermark{max-width:100%;opacity:var(--mobile-art-opacity)}
   .experience-logo-watermark :is(img,svg){max-width:100%}
 
   :is(#publications,#patents,#awards){padding:0 18px 16px;margin-top:28px;scroll-margin-top:20px}
@@ -401,9 +402,9 @@
   footer>a{display:inline-flex;align-items:center;min-height:44px;align-self:flex-start}
 
   /* Figures sit behind the copy, like the organization wordmarks, without a separate row. */
-  .mobile-article-art{display:block;position:absolute;inset:52px 0 24px;z-index:0;pointer-events:none;opacity:.14;mix-blend-mode:multiply}
+  .mobile-article-art{display:block;position:absolute;inset:52px 0 24px;z-index:0;pointer-events:none;opacity:var(--mobile-art-opacity);mix-blend-mode:multiply}
   .mobile-article-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center 70%}
-  #publications .mobile-article-art{inset:60px 0 28px;opacity:.12}
+  #publications .mobile-article-art{inset:60px 0 28px}
 }
 
 @media screen and (max-width:380px){
