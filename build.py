@@ -182,7 +182,13 @@ description=P['page_description']
 updated_at=datetime.now(ZoneInfo('Asia/Shanghai'))
 month_names=('January','February','March','April','May','June','July','August','September','October','November','December')
 updated_label=f'{month_names[updated_at.month-1]} {updated_at.year}'
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=logos-30-20261210"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script></body></html>'''
+analytics=''
+cloudflare_token=D.get('analytics',{}).get('cloudflare_token','').strip()
+if cloudflare_token:
+    assert re.fullmatch(r'[a-fA-F0-9]{32}',cloudflare_token), 'Invalid Cloudflare Web Analytics site token.'
+    beacon_config=e(json.dumps({'token':cloudflare_token},separators=(',',':')),quote=True)
+    analytics=f'<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{beacon_config}"></script><!-- End Cloudflare Web Analytics -->'
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=logos-30-20261210"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script>{analytics}</body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:

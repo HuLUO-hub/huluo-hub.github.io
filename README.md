@@ -129,3 +129,12 @@ Publications、Patents、Awards 仅显示英文栏目名，不显示副标题、
 - 论文标题、作者、状态、简介以及新闻文字均完整保留；手机叠图区域适当加深正文颜色以保证可读性。
 
 - 电脑与平板端 Experience 的 NeoteAI／医工学人底图 Logo 也统一为 30% 不透明度，与手机 B 档一致；大小和位置不变。
+
+
+## Cloudflare Web Analytics（2026.12.12）
+
+- `content.json` 的 `analytics.cloudflare_token` 保存用户提供的公开站点统计标识。构建时在主页 `</body>` 前生成一份 Cloudflare 官方统计脚本；置空该字段即可停用。
+- 使用用户提供的 `type="module"` 及 `https://static.cloudflareinsights.com/beacon.min.js`，不改变页面内容或版式。旧版地址跳转至主页后再统计，避免重复嵌入。
+- 统计在 Cloudflare 后台的 Web Analytics → huluo-hub.github.io 中查看；从接入后开始积累，不能补算历史访问量。
+- 本地设计预览副本去掉统计脚本，避免预览操作进入正式统计。
+- 官方接入说明：https://developers.cloudflare.com/web-analytics/get-started/
