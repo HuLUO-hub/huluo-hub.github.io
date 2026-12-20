@@ -211,6 +211,7 @@
 .label-zh{font-size:inherit;white-space:nowrap}
 .paper-actions{gap:20px}
 .paper-actions .text-link{margin-top:12px}
+.paper-actions .pending-link{color:var(--muted);text-decoration:none;cursor:default}
 .patent-list-entry{padding-top:18px;padding-bottom:18px}
 .patent-list-entry::before{top:21px}
 .patent-list-title{font-size:14px;line-height:1.7}
@@ -237,6 +238,7 @@
 #publications .paper-venue{letter-spacing:.12px}
 #publications .publication{padding-top:29px;padding-bottom:29px}
 #publications .paper-figure>a{border-color:#dce3db}
+#publications .paper-figure>img{box-sizing:border-box;border:1px solid #dce3db}
 #publications .paper-figure figcaption{line-height:1.65}
 #publications .more-items>summary{border-radius:3px}
 #patents .patent-compact-list{margin-left:0}

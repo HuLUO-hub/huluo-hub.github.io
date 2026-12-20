@@ -69,8 +69,13 @@ def publication(p):
     url='https://doi.org/'+p['doi'] if p.get('doi') else p.get('url','')
     title=link(url,e(p['title'])) if url else e(p['title'])
     authors=re.sub(r'\bLuo,? H(?:\.|(?=[,\s]|$))',r'<strong class="author">\g<0></strong>',e(p['authors']))
-    actions=link(url,'Paper ↗','text-link') if url else ''
-    if p.get('project_url'): actions+=' '+link(p['project_url'],'Project ↗','text-link')
+    actions = []
+    for label, target in [('Paper', url), ('Project', p.get('project_url'))]:
+        if target:
+            actions.append(link(target, label+' ↗', 'text-link'))
+        elif label in p.get('pending_links', []):
+            actions.append(f'<span class="text-link pending-link" aria-disabled="true">{label}</span>')
+    actions = ' '.join(actions)
     summary=f'<p class="paper-summary">{e(p["summary"])}</p>' if p.get('summary') else ''
     expertise=f'<p class="expertise">{e(p["expertise"])}</p>' if p.get('expertise') else ''
     display_image = p.get('selected', False) is True
@@ -82,10 +87,7 @@ def publication(p):
         # Inline SVG avoids operating-system MIME differences during local preview.
         visual=path.read_text(encoding='utf-8').replace('<svg ',f'<svg role="img" aria-label="{e(p["image_alt"],quote=True)}" ',1) if path.suffix=='.svg' else f'<img src="{e(p["image"])}" alt="{e(p["image_alt"])}" loading="lazy">'
         caption=e(p.get('image_caption','Research schematic'))
-        if not url and status == 'Accepted':
-            actions += link(p['image'], 'Figure ↗', 'text-link')
-        figure_url = url or (p['image'] if status == 'Accepted' else '')
-        side=f'<figure class="paper-figure">{link(figure_url,visual) if figure_url else visual}<figcaption>{caption}</figcaption></figure>'
+        side=f'<figure class="paper-figure">{link(url,visual) if url else visual}<figcaption>{caption}</figcaption></figure>'
     else:
         in_review = p.get("status", "").casefold() in {"major revision", "minor revision", "under review", "in review"}
         if in_review:
@@ -191,7 +193,7 @@ if cloudflare_token:
     assert re.fullmatch(r'[a-fA-F0-9]{32}',cloudflare_token), 'Invalid Cloudflare Web Analytics site token.'
     beacon_config=e(json.dumps({'token':cloudflare_token},separators=(',',':')),quote=True)
     analytics=f'<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{beacon_config}"></script><!-- End Cloudflare Web Analytics -->'
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=jbhi-20261220"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script>{analytics}</body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=jbhi-title-20261220"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script>{analytics}</body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:
