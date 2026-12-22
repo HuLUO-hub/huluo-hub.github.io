@@ -68,7 +68,11 @@ def employment_item(x):
 def publication(p):
     url='https://doi.org/'+p['doi'] if p.get('doi') else p.get('url','')
     title=link(url,e(p['title'])) if url else e(p['title'])
-    authors=re.sub(r'\bLuo,? H(?:\.|(?=[,\s]|$))',r'<strong class="author">\g<0></strong>',e(p['authors']))
+    names = [name.strip() for name in p['authors'].split(',')]
+    authors = ', '.join(
+        f'<strong class="author">{e(name)}</strong>' if name == D['name'] else f'<span>{e(name)}</span>'
+        for name in names
+    )
     actions = []
     for label, target in [('Paper', url), ('Project', p.get('project_url'))]:
         if target:
@@ -97,7 +101,7 @@ def publication(p):
         else:
             year_label = f'<span>{e(str(p["year"]))}</span>' if p.get("year") is not None else ""
             side=f'<div class="publication-meta">{year_label}<span class="badge">{status}</span></div>'
-    author_line='' if p.get('key_manuscript') else f'<p class="paper-authors">{authors.rstrip(".")}.</p>'
+    author_line=f'<p class="paper-authors">{authors}</p>'
     role_line=f'<span class="author-role">{role}</span>' if role else ''
     status_line=f'<span class="paper-status">{status}</span>' if display_image else ''
     background=mobile_article_art(p['image']) if display_image else ''
@@ -195,7 +199,7 @@ if cloudflare_token:
     assert re.fullmatch(r'[a-fA-F0-9]{32}',cloudflare_token), 'Invalid Cloudflare Web Analytics site token.'
     beacon_config=e(json.dumps({'token':cloudflare_token},separators=(',',':')),quote=True)
     analytics=f'<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{beacon_config}"></script><!-- End Cloudflare Web Analytics -->'
-html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=jbhi-title-20261220"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script>{analytics}</body></html>'''
+html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(P["page_title"])}</title><meta name="description" content="{e(description)}"><meta name="theme-color" content="#193e38"><meta property="og:title" content="{e(P["page_title"],quote=True)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="profile"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css?v=full-byline-v1"></head><body><a class="skip" href="#main">Skip to content · 跳转正文</a><main id="main">{hero}{news}{experience}{publications}{patents}{awards}</main><footer><span>Updated <time datetime="{updated_at:%Y-%m}">{updated_label}</time></span></footer><script src="assets/news-ribbon.js?v=20261209" defer></script>{analytics}</body></html>'''
 (OUT/'index.html').write_text(html,encoding='utf-8')
 # Previously shared addresses redirect into the single page.
 for filename,anchor in [('experience.html','experience'),('publications.html','publications'),('patents.html','patents'),('cv.html','main')]:

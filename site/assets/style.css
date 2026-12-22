@@ -204,7 +204,8 @@
 .author-role{margin-left:0;font-size:10px;line-height:1.7;padding:1px 7px}
 .paper-status{font-size:10px;line-height:1.7;color:var(--green)}
 .paper-title,.featured .paper-title{font-size:17px;line-height:1.55;margin-bottom:5px}
-.paper-authors{line-height:1.75;margin-bottom:10px}
+.paper-authors{line-height:1.75;margin-bottom:10px;text-wrap:pretty}
+.paper-authors>span,.paper-authors>strong{white-space:nowrap}
 .paper-summary{font-size:13px;line-height:1.85;margin:10px 0 0}
 .expertise{font-size:10px;line-height:1.7;margin-top:11px}
 .badge{font-size:10px;line-height:1.8;padding:3px 9px}
