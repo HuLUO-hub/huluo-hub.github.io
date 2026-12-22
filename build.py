@@ -87,7 +87,9 @@ def publication(p):
         # Inline SVG avoids operating-system MIME differences during local preview.
         visual=path.read_text(encoding='utf-8').replace('<svg ',f'<svg role="img" aria-label="{e(p["image_alt"],quote=True)}" ',1) if path.suffix=='.svg' else f'<img src="{e(p["image"])}" alt="{e(p["image_alt"])}" loading="lazy">'
         caption=e(p.get('image_caption','Research schematic'))
-        side=f'<figure class="paper-figure">{link(url,visual) if url else visual}<figcaption>{caption}</figcaption></figure>'
+        if url and p.get('link_image', True):
+            visual=link(url,visual)
+        side=f'<figure class="paper-figure">{visual}<figcaption>{caption}</figcaption></figure>'
     else:
         in_review = p.get("status", "").casefold() in {"major revision", "minor revision", "under review", "in review"}
         if in_review:
