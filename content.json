@@ -597,15 +597,15 @@
     },
     {
       "id": 13,
-      "title": "A Sim-to-Real Approach towards Spatially Resolved Multidimensional Forces in Vision-Based Tactile Sensor: From Nonlinear Material Modeling to Real-world Deployment",
+      "title": "A Sim-to-Real Approach Toward Spatially Resolved Multidimensional Forces in Vision-Based Tactile Sensor: From Nonlinear Material Modeling to Real-World Deployment",
       "venue": "IEEE Sensors Journal",
       "year": 2026,
       "status": "Published",
-      "citation": "Qiuhui Huang, Hu Luo, Hao Chen, Fanjie Wang, Yu-Gang Jiang, Wen-Ming Chen. A Sim-to-Real Approach towards Spatially Resolved Multidimensional Forces in Vision-Based Tactile Sensor: From Nonlinear Material Modeling to Real-world Deployment. IEEE Sensors Journal. 2026. Accepted. doi: 10.1109/JSEN.2026.3744741.",
+      "citation": "Qiuhui Huang, Hu Luo, Hao Chen, Fanjie Wang, Yu-Gang Jiang, Wen-Ming Chen. A Sim-to-Real Approach Toward Spatially Resolved Multidimensional Forces in Vision-Based Tactile Sensor: From Nonlinear Material Modeling to Real-World Deployment. IEEE Sensors Journal, vol. 26, no. 24, pp. 37189–37204, Dec. 2026. doi: 10.1109/JSEN.2026.3744741.",
       "doi": "10.1109/JSEN.2026.3744741",
       "selected": true,
       "authors": "Qiuhui Huang, Hu Luo, Hao Chen, Fanjie Wang, Yu-Gang Jiang, Wen-Ming Chen",
-      "display_venue": "IEEE Sensors Journal · 2026",
+      "display_venue": "IEEE Sensors Journal · 26(24), 37189–37204 · 2026",
       "first_author": false,
       "author_position": 2,
       "author_role": "second",
@@ -618,15 +618,22 @@
       "expertise": "",
       "ieee_document_id": "11746943",
       "metadata_verification": {
-        "checked_on": "2026-10-26",
+        "checked_on": "2026-12-24",
         "source_url": "https://api.crossref.org/works/10.1109/JSEN.2026.3744741",
         "verified_fields": [
           "title",
+          "authors",
+          "venue",
           "doi",
           "ieee_document_id",
-          "year"
+          "year",
+          "status",
+          "published_date",
+          "volume",
+          "issue",
+          "pages"
         ],
-        "status_basis": "User confirmed accepted; Crossref confirms record identity and year, not acceptance date."
+        "status_basis": "IEEE's Crossref record lists the final volume, issue and page range. The publication date is the print issue month."
       },
       "show_details": false,
       "presentation": "compact",
@@ -645,10 +652,10 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
-        "issue": "",
-        "pages": "",
+        "published_date": "2026-12",
+        "volume": "26",
+        "issue": "24",
+        "pages": "37189–37204",
         "article_number": ""
       },
       "title_zh": "面向视触觉传感器空间分辨多维力估计的仿真到现实方法：从非线性材料建模到实际部署",
@@ -756,13 +763,13 @@
       "id": 14,
       "title": "μ-Tac: A Biomimetic Fingertip Visuotactile Sensor Enables 3D Force Detection Capabilities in Dexterous Robotic Hand",
       "venue": "IEEE Robotics and Automation Letters",
-      "year": 2026,
+      "year": 2027,
       "status": "Published",
-      "citation": "Hao Chen, Hu Luo, Qiuhui Huang, Fanjie Wang, Yuxin Ma, Yu-Gang Jiang, Wen-Ming Chen. μ-Tac: A Biomimetic Fingertip Visuotactile Sensor Enables 3D Force Detection Capabilities in Dexterous Robotic Hand. IEEE Robotics and Automation Letters, early access, pp. 1–8, Nov. 13, 2026. doi: 10.1109/LRA.2026.3753878.",
+      "citation": "Hao Chen, Hu Luo, Qiuhui Huang, Fanjie Wang, Yuxin Ma, Yu-Gang Jiang, Wen-Ming Chen. μ-Tac: A Biomimetic Fingertip Visuotactile Sensor Enables 3D Force Detection Capabilities in Dexterous Robotic Hand. IEEE Robotics and Automation Letters, vol. 12, no. 1, pp. 813–820, Jan. 2027. doi: 10.1109/LRA.2026.3753878.",
       "doi": "10.1109/LRA.2026.3753878",
       "selected": true,
       "authors": "Hao Chen, Hu Luo, Qiuhui Huang, Fanjie Wang, Yuxin Ma, Yu-Gang Jiang, Wen-Ming Chen",
-      "display_venue": "IEEE Robotics and Automation Letters · 2026",
+      "display_venue": "IEEE Robotics and Automation Letters · 12(1), 813–820 · 2027",
       "first_author": false,
       "author_position": 2,
       "author_role": "second",
@@ -775,17 +782,22 @@
       "expertise": "",
       "ieee_document_id": "11794156",
       "metadata_verification": {
-        "checked_on": "2026-11-15",
-        "source_url": "https://ieeexplore.ieee.org/document/11794156/",
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/LRA.2026.3753878",
         "verified_fields": [
+          "title",
+          "authors",
           "venue",
           "doi",
+          "ieee_document_id",
           "year",
           "status",
           "published_date",
+          "volume",
+          "issue",
           "pages"
         ],
-        "status_basis": "Based on IEEE Xplore publication metadata supplied by the user: published as Early Access on November 13, 2026, pages 1–8. Metadata was not independently retrieved."
+        "status_basis": "IEEE's Crossref record lists the final volume, issue and page range. The publication date is the print issue month."
       },
       "show_details": false,
       "presentation": "compact",
@@ -804,11 +816,12 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "2026-11-13",
-        "volume": "",
-        "issue": "",
-        "pages": "1–8",
-        "article_number": ""
+        "published_date": "2027-01",
+        "volume": "12",
+        "issue": "1",
+        "pages": "813–820",
+        "article_number": "",
+        "online_date": "2026-11-13"
       },
       "title_zh": "μ-Tac：赋予机器人灵巧手三维力检测能力的仿生指尖视触觉传感器",
       "image_caption_zh": "用于三维力检测的仿生指尖传感"
