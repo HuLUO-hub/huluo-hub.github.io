@@ -51,9 +51,9 @@ python -m http.server 8000 --directory site
 
 个人介绍在 `intro_paragraphs` 中，每个字符串是一段，可以直接换成自己的英文介绍。`wechat` 是点击展开的微信号。
 
-论文记录的 `status` 可使用 `Published`、`Major revision`、`Under review` 或 `Submitted`。每条记录独立显示其状态，不把在审论文显示为已发表。年份不详时保持 `null`。`publication_order` 决定展示顺序，必须包含每条论文的 ID 且不重复；前 5 条为默认显示内容，其余折叠在 More 中。
+论文记录的 `status` 可使用 `Published`、`Accepted`、`Major revision`、`Under review` 或 `Submitted`。提前在线发表的论文在 `display_venue` 标注 `Early Access` 和日期，正式编入卷期后更新卷、期、页码和出版年。`publication_order` 中每个 ID 应出现一次。设置 `"hidden": true` 会将稿件从主页隐藏，仍保留在公开仓库的源数据中。删除该字段即可恢复展示。主页先展示前 5 条可见记录。
 
-`authors`、`display_venue`、`summary`、`expertise` 分别控制作者、期刊信息、介绍和能力关键词。三篇代表性期刊论文由 `image` 指向图片，并用 `image_alt` 提供文字说明；`selected` 标明这里选定的一作代表作。关键在审一作论文使用 `key_manuscript: true`，显示标题、投稿期刊、状态和一段介绍。`doi` 只填写 DOI 本身；无 DOI 的两篇会议论文使用 `url` 跳转作者公开的 arXiv 原文。
+`authors` 按正式出版顺序填写全部英文姓名，用逗号分隔。`display_venue`、`summary`、`expertise` 分别控制出版信息、简介和研究关键词。设置 `selected` 为 `true` 时，页面显示 `image` 指定的插图和 `image_alt` 指定的替代文字。`doi` 只填写 DOI 本身，标题和 Paper 按钮优先使用 DOI，缺少 DOI 时使用 `url`。`project_url` 控制独立的 Project 链接。
 
 替换图片时可使用 SVG、PNG 或 JPG。若换成论文原图，请同步将 `build.py` 中的图注 Research schematic 改为准确的图片说明，并更新素材来源。
 
@@ -65,14 +65,14 @@ python -m http.server 8000 --directory site
 
 - 照片直接提取自提供的 CV。
 - 2026 年 12 月按用户更新，将复旦教育经历结束时间设为 2026.12，并将当前任职及页首身份更新为北京大学博士后研究员；按最新修正，博士后开始月份为 2027.01。教育和工作日期以用户提供的信息为准。
-- 按 CV 的分组与文字，前 10 条论文暂标记为 Published，其余 8 条列为在审或已投稿稿件；这不是独立文献核验结果。第 13 条只明确提供投稿信息，使用 Submitted。
+- 论文署名和出版信息以正式论文集、期刊或 DOI 登记为准。尚无正式出版记录的稿件沿用作者提供的投稿状态。
 - 专利状态照录 CV，没有独立核验法律状态。英文专利标题来自 CV。
 - Google Scholar 页面访问返回 429 限流，无法读取，故没有加入引用次数、h-index 或额外论文。已保留用户提供的 Scholar 链接。
-- 10 篇已发表论文均已配置原文链接：8 个 DOI，2 个作者公开的 arXiv 页面。新增 DOI 依据出版社页面或 Crossref 元数据确认。
-- Pattern Recognition 论文根据正式卷期更新为 2026 年第 172 卷、112327；DOI 中的 2025 保持不变。Seeing Touch from Motion 的作者顺序按 arXiv 页面调整。
-- 已去掉稿件编号。一条 IEEE Transactions on Medical Robotics and Bionics 记录中的 `2576-3202` 疑似期刊 ISSN，未作为文章页码展示。
+- 2026 年 12 月 24 日核对了 13 条 DOI。JBHI 已在线发表，仍待编入卷期。ECCV 和 ICRA 的论文链接已指向 Springer 和 IEEE。
+- Pattern Recognition 的 DOI 包含 2025，卷期年份为 2026。APCMBE 于 2023 年举办，Springer 论文集于 2024 年出版。Seeing Touch from Motion 的署名顺序采用 Springer 正式版。
+- IEEE Transactions on Medical Robotics and Bionics 的踝足假肢论文刊于第 8 卷第 3 期，第 1311–1322 页。
 - 三篇期刊代表作介绍依据公开摘要或作者稿；在审论文和多数专利的介绍仅概述 CV 标题中的研究范围，没有添加未提供的性能结论或权利要求。详细来源及边界见 `CONTENT_SOURCES.md`。
-- 后续适合补充：论文完整作者列表、最终卷期页码和发表状态、论文配图、代码仓库、项目演示、导师信息、个人中文姓名及其余内容的中英文切换。
+- 期刊分配正式卷期后，按 `content.json` 中的 `metadata_verification` 核实出版信息，同步更新引用和网页显示。
 
 ## 验证范围
 

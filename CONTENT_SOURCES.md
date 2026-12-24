@@ -14,19 +14,22 @@ The three local SVGs are labeled **Research schematic**. They can be replaced wi
 
 | CV ID | Verified link | Basis |
 | --- | --- | --- |
-| 4 | https://doi.org/10.1007/978-3-031-51485-2_23 | Crossref title match; conference year retained from CV |
+| 4 | https://doi.org/10.1007/978-3-031-51485-2_23 | APCMBE 2023. Springer published the chapter in IFMBE Proceedings 104 (2024), pp. 200–208. |
 | 5 | https://doi.org/10.1109/ICHIH63459.2024.11064877 | Crossref title match |
 | 6 | https://doi.org/10.21037/qims-23-1807 | https://qims.amegroups.org/article/view/125333/html |
 | 7 | https://doi.org/10.1016/j.bspc.2025.108625 | https://www.sciencedirect.com/science/article/pii/S174680942501136X |
-| 8 | https://arxiv.org/abs/2603.14401 | Paper linked from authors' project https://sressers.github.io/OCRA/ |
-| 9 | https://doi.org/10.1109/TMRB.2026.3712803 | Crossref title match |
-| 10 | https://arxiv.org/abs/2606.29941 | Author-submitted manuscript and ECCV acceptance note; author order follows this source |
+| 8 | https://doi.org/10.1109/ICRA57385.2026.11696205 | [IEEE ICRA 2026](https://ieeexplore.ieee.org/document/11696205/), pp. 21656–21663. |
+| 9 | https://doi.org/10.1109/TMRB.2026.3712803 | IEEE Transactions on Medical Robotics and Bionics 8(3), pp. 1311–1322 (2026). |
+| 10 | https://doi.org/10.1007/978-3-032-37138-6_14 | [Springer](https://link.springer.com/chapter/10.1007/978-3-032-37138-6_14) lists Yang Liu second and Guojin Zhong third. ECCV 2026, LNCS 17073, pp. 251–269. |
+| 11 | https://doi.org/10.1109/JBHI.2026.3767094 | [PubMed](https://pubmed.ncbi.nlm.nih.gov/43232881/) records publication online ahead of print on 23 December 2026. Final pagination is pending. |
+| 13 | https://doi.org/10.1109/JSEN.2026.3744741 | IEEE Sensors Journal 26(24), pp. 37189–37204 (2026). |
+| 14 | https://doi.org/10.1109/LRA.2026.3753878 | IEEE Robotics and Automation Letters 12(1), pp. 813–820 (2027). |
 
-Crossref public metadata was queried only for missing bibliography links. This is not a full citation audit. Two conference records link to author-posted manuscripts rather than guessed publisher URLs. Access to a DOI landing page does not guarantee open-access full text.
+On 24 December 2026 the publication records were checked against Crossref and the linked sources. The year shown for a journal article follows its assigned issue. Conference dates may precede publication of the proceedings. DOI links lead to the publisher, where access to the full text may require a subscription.
 
 ## In-review work and patents
 
-The three first-author in-review summaries describe research scope from the CV titles. They do not claim completed validation, acceptance or quantitative improvements. Manuscript states remain as supplied by the user.
+The remaining manuscripts retain their author-supplied submission status. Public bibliographic searches did not identify matching final records for them.
 
 For CN115144117A, the introductory paragraph also draws on the published abstract at https://patents.google.com/patent/CN115144117A/en. Other patent paragraphs conservatively describe the subject identified in the CV title. They are not summaries of independently reviewed claims. Inventor position is derived from the supplied ordered inventor lists; legal status remains as supplied in the CV and has not been independently audited.
 

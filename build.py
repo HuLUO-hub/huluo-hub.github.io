@@ -153,7 +153,7 @@ experience=f'''<section class="background-section" id="experience" aria-label="E
 by_id={p['id']:p for p in D['publications']}
 assert len(by_id)==len(D['publications']), 'Publication IDs must be unique.'
 assert len(D['publication_order'])==len(by_id) and set(D['publication_order'])==set(by_id), 'publication_order must contain every publication ID exactly once.'
-ordered=[by_id[i] for i in D['publication_order']]
+ordered=[by_id[i] for i in D['publication_order'] if not by_id[i].get('hidden', False)]
 publications=f'''<section class="cv-section" id="publications">{section_head(T['publications'])}{collection(ordered,publication,'publication','publications & manuscripts')}</section>'''
 
 def patent_partners(p):

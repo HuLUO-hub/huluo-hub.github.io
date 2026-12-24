@@ -121,7 +121,7 @@
       "venue": "IEEE Sensors Journal",
       "year": 2024,
       "status": "Published",
-      "citation": "Hu Luo, Xingyu Zhang, Yangyang Xu, Jian Yu, Xin Ma, Wen-Ming Chen. (2024). A Novel Flexible Multidimensional Force Platform for Assessing Regional Plantar Pressure and Shear Stress Under the Foot During Gait[J]. IEEE Sensors Journal 24, 11723–11733. doi: 10.1109/JSEN.2024.3361018.",
+      "citation": "Hu Luo, Xingyu Zhang, Yangyang Xu, Jian Yu, Xin Ma, Wen-Ming Chen. A Novel Flexible Multidimensional Force Platform for Assessing Regional Plantar Pressure and Shear Stress Under the Foot During Gait. IEEE Sensors Journal, vol. 24, no. 7, pp. 11723–11733, Apr. 2024. doi: 10.1109/JSEN.2024.3361018.",
       "doi": "10.1109/JSEN.2024.3361018",
       "selected": true,
       "authors": "Hu Luo, Xingyu Zhang, Yangyang Xu, Jian Yu, Xin Ma, Wen-Ming Chen",
@@ -153,28 +153,47 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
-        "issue": "",
-        "pages": "",
+        "published_date": "2024-04-01",
+        "volume": "24",
+        "issue": "7",
+        "pages": "11723–11733",
         "article_number": ""
       },
       "title_zh": "用于评估步态中局部足底压力与剪应力的新型柔性多维力平台",
       "summary_zh": "构建柔性视触觉平台，测量步态过程中的足底压力与剪切力分布，将触觉传感器设计与生物力学评估相结合。",
       "image_caption_zh": "足底压力与剪切力分布感知",
-      "expertise_zh": "视触觉感知 · 步态动力学 · 柔性传感界面"
+      "expertise_zh": "视触觉感知 · 步态动力学 · 柔性传感界面",
+      "ieee_document_id": "10418585",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/JSEN.2024.3361018",
+        "additional_source_url": "https://ieeexplore.ieee.org/document/10418585/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "issue",
+          "pages",
+          "ieee_document_id"
+        ]
+      }
     },
     {
       "id": 3,
-      "title": "A Quantitative Benchmark of Deep Learning-based Decoupling Methods for Multidimensional Force Platform Used in Dynamic Gait Analysis",
+      "title": "A Quantitative Benchmark of Deep Learning-Based Decoupling Methods for Multidimensional Force Platform Used in Dynamic Gait Analysis",
       "venue": "IEEE Transactions on Instrumentation and Measurement",
       "year": 2025,
       "status": "Published",
-      "citation": "Hu Luo, Yangyang Xu, Qiuhui Huang, Xiaohui Wang, Zesheng Wang, Jian Yu, Yunchao Zhu, Xin Ma, Wen-Ming Chen. A Quantitative Benchmark of Deep Learning-based Decoupling Methods for Multidimensional Force Platform Used in Dynamic Gait Analysis[J]. IEEE Transactions on Instrumentation and Measurement, 74, 1-16, 2025. doi: 10.1109/TIM.2025.3633303.",
+      "citation": "Hu Luo, Yangyang Xu, Qiuhui Huang, Xiaohui Wang, Zesheng Wang, Jian Yu, Yunchao Zhu, Xin Ma, Wen-Ming Chen. A Quantitative Benchmark of Deep Learning-Based Decoupling Methods for Multidimensional Force Platform Used in Dynamic Gait Analysis. IEEE Transactions on Instrumentation and Measurement, vol. 74, Art. no. 2552516, pp. 1–16, 2025. doi: 10.1109/TIM.2025.3633303.",
       "doi": "10.1109/TIM.2025.3633303",
       "selected": true,
       "authors": "Hu Luo, Yangyang Xu, Qiuhui Huang, Xiaohui Wang, Zesheng Wang, Jian Yu, Yunchao Zhu, Xin Ma, Wen-Ming Chen",
-      "display_venue": "IEEE Transactions on Instrumentation and Measurement · 74, 1–16 · 2025",
+      "display_venue": "IEEE Transactions on Instrumentation and Measurement · 74, Art. 2552516, 1–16 · 2025",
       "summary": "Established five evaluation dimensions—linearity, accuracy, contact area, force distribution, and response time—and benchmarked eight deep-learning models against commercial measurement systems.",
       "expertise": "Benchmark design · Biomechanical validation",
       "image": "assets/research/Benchmark.png",
@@ -191,7 +210,7 @@
       "image_asset_url": "https://huluo-hub.github.io/assets/research/Benchmark.png",
       "image_kind": "existing_website_image",
       "image_license": "Not verified; public access does not establish republication permission.",
-      "image_attribution": "Hu Luo, Yangyang Xu, Qiuhui Huang, Xiaohui Wang, Zesheng Wang, Jian Yu, Yunchao Zhu, Xin Ma, Wen-Ming Chen. A Quantitative Benchmark of Deep Learning-based Decoupling Methods for Multidimensional Force Platform Used in Dynamic Gait Analysis. Source: https://huluo-hub.github.io/",
+      "image_attribution": "Hu Luo, Yangyang Xu, Qiuhui Huang, Xiaohui Wang, Zesheng Wang, Jian Yu, Yunchao Zhu, Xin Ma, Wen-Ming Chen. A Quantitative Benchmark of Deep Learning-Based Decoupling Methods for Multidimensional Force Platform Used in Dynamic Gait Analysis. Source: https://huluo-hub.github.io/",
       "publication_options": {
         "status_choices": [
           "Published",
@@ -202,16 +221,35 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
+        "published_date": "2025-11-17",
+        "volume": "74",
         "issue": "",
-        "pages": "",
-        "article_number": ""
+        "pages": "1–16",
+        "article_number": "2552516"
       },
       "title_zh": "面向动态步态分析的多维力平台深度学习解耦方法定量基准评估",
       "summary_zh": "建立线性度、准确性、接触面积、力分布及响应时间五维评估体系，比较八种深度学习模型，并与商业测量系统对照。",
       "image_caption_zh": "视触觉测力平台的多维评估",
-      "expertise_zh": "基准设计 · 生物力学验证"
+      "expertise_zh": "基准设计 · 生物力学验证",
+      "ieee_document_id": "11250718",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/TIM.2025.3633303",
+        "additional_source_url": "https://ieeexplore.ieee.org/document/11250718/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "article_number",
+          "pages",
+          "ieee_document_id"
+        ]
+      }
     },
     {
       "id": 2,
@@ -219,7 +257,7 @@
       "venue": "Pattern Recognition",
       "year": 2026,
       "status": "Published",
-      "citation": "Hu Luo, Yuxin Ma, Zesheng Wang, Jiewen Li, Xin Ma, Wen-Ming Chen. Efficacy of varying sensing features for enhanced performance of deep-learning-informed multidimensional force platform[J]. Pattern Recognition, 2026, 172: 112327. https://doi.org/10.1016/j.patcog.2025.112327.",
+      "citation": "Hu Luo, Yuxin Ma, Zesheng Wang, Jiewen Li, Xin Ma, Wen-Ming Chen. Efficacy of varying sensing features for enhanced performance of deep-learning-informed multidimensional force platform. Pattern Recognition, vol. 172, Art. no. 112327, Apr. 2026. doi: 10.1016/j.patcog.2025.112327.",
       "doi": "10.1016/j.patcog.2025.112327",
       "selected": true,
       "authors": "Hu Luo, Yuxin Ma, Zesheng Wang, Jiewen Li, Xin Ma, Wen-Ming Chen",
@@ -251,16 +289,32 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
+        "published_date": "2026-04",
+        "volume": "172",
         "issue": "",
         "pages": "",
-        "article_number": ""
+        "article_number": "112327"
       },
       "title_zh": "不同感知特征对深度学习多维力平台性能的影响",
       "summary_zh": "比较五类感知表征，并构建双分支融合网络：原始图像更有利于法向力估计，光流更能表征剪切力。",
       "image_caption_zh": "用于力解耦的互补视觉特征",
-      "expertise_zh": "感知表征 · 多模态模型设计"
+      "expertise_zh": "感知表征 · 多模态模型设计",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1016/j.patcog.2025.112327",
+        "additional_source_url": "https://www.sciencedirect.com/science/article/pii/S0031320325009884",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "article_number"
+        ]
+      }
     },
     {
       "id": 5,
@@ -268,7 +322,7 @@
       "venue": "2024 3rd International Conference on Health Big Data and Intelligent Healthcare (ICHIH)",
       "year": 2024,
       "status": "Published",
-      "citation": "Hu Luo, Yangyang Xu, Xin Ma, Wen-Ming Chen. Deep Learning-based Decoupling Method for 3D Plantar Force Detection Relevant to Human Gait[C]. 2024 3rd International Conference on Health Big Data and Intelligent Healthcare (ICHIH). IEEE, 2024: 228-232.",
+      "citation": "Hu Luo, Yangyang Xu, Xin Ma, Wen-Ming Chen. Deep Learning-based Decoupling Method for 3D Plantar Force Detection Relevant to Human Gait. 2024 3rd International Conference on Health Big Data and Intelligent Healthcare (ICHIH), Zhuhai, China, pp. 228–232, 2024. doi: 10.1109/ICHIH63459.2024.11064877.",
       "doi": "10.1109/ICHIH63459.2024.11064877",
       "selected": true,
       "authors": "Hu Luo, Yangyang Xu, Xin Ma, Wen-Ming Chen",
@@ -300,28 +354,47 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
+        "published_date": "2024-12",
         "volume": "",
         "issue": "",
-        "pages": "",
-        "article_number": ""
+        "pages": "228–232",
+        "article_number": "",
+        "conference_location": "Zhuhai, China",
+        "conference_year": 2024
       },
       "title_zh": "面向人体步态三维足底力检测的深度学习解耦方法",
       "summary_zh": "研究基于视觉感知数据的深度学习足底法向力与剪切力估计，支持多维步态评估。",
       "image_caption_zh": "基于深度学习的三维足底力估计",
-      "expertise_zh": "深度学习 · 力解耦 · 步态分析"
+      "expertise_zh": "深度学习 · 力解耦 · 步态分析",
+      "ieee_document_id": "11064877",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/ICHIH63459.2024.11064877",
+        "additional_source_url": "https://ieeexplore.ieee.org/document/11064877/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "pages",
+          "ieee_document_id"
+        ]
+      }
     },
     {
       "id": 4,
       "title": "A Novel Force Platform for Assessing Multidimensional Plantar Stresses in the Diabetic Foot—A Deep Learning-Based Decoupling Approach",
-      "venue": "Asian-Pacific Conference on Medical and Biological Engineering",
-      "year": 2023,
+      "venue": "12th Asian-Pacific Conference on Medical and Biological Engineering",
+      "year": 2024,
       "status": "Published",
-      "citation": "Hu Luo, Xin Ma, Wen-Ming Chen. A Novel Force Platform for Assessing Multidimensional Plantar Stresses in the Diabetic Foot—A Deep Learning-Based Decoupling Approach[C]. Asian-Pacific Conference on Medical and Biological Engineering. Cham: Springer Nature Switzerland, 2023: 200-208.",
+      "citation": "Hu Luo, Xin Ma, Wen-Ming Chen. A Novel Force Platform for Assessing Multidimensional Plantar Stresses in the Diabetic Foot—A Deep Learning-Based Decoupling Approach. 12th Asian-Pacific Conference on Medical and Biological Engineering (APCMBE 2023), IFMBE Proceedings, vol. 104, Springer, Cham, pp. 200–208, 2024. doi: 10.1007/978-3-031-51485-2_23.",
       "doi": "10.1007/978-3-031-51485-2_23",
       "selected": true,
       "authors": "Hu Luo, Xin Ma, Wen-Ming Chen",
-      "display_venue": "Asian-Pacific Conference on Medical and Biological Engineering · 200–208 · 2023",
+      "display_venue": "12th Asian-Pacific Conference on Medical and Biological Engineering (APCMBE 2023) · IFMBE Proceedings 104, 200–208 · 2024",
       "first_author": true,
       "author_position": 1,
       "author_role": "first",
@@ -349,16 +422,34 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
+        "published_date": "2024-02-26",
+        "volume": "104",
         "issue": "",
-        "pages": "",
-        "article_number": ""
+        "pages": "200–208",
+        "article_number": "",
+        "series": "IFMBE Proceedings",
+        "conference_year": 2023
       },
       "title_zh": "用于评估糖尿病足多维足底应力的新型测力平台：基于深度学习的解耦方法",
       "summary_zh": "结合光学感知与深度学习力解耦，评估糖尿病足生物力学中的足地法向与剪切载荷。",
       "image_caption_zh": "足底测力平台：结构与感知原理",
-      "expertise_zh": "光学感知 · 足底生物力学 · 力解耦"
+      "expertise_zh": "光学感知 · 足底生物力学 · 力解耦",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1007/978-3-031-51485-2_23",
+        "additional_source_url": "https://link.springer.com/chapter/10.1007/978-3-031-51485-2_23",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "pages"
+        ]
+      }
     },
     {
       "id": 7,
@@ -366,11 +457,11 @@
       "venue": "Biomedical Signal Processing and Control",
       "year": 2026,
       "status": "Published",
-      "citation": "Jie-Wen Li, Hu Luo, Xin Ma, Wen-Ming Chen. Dynamic point-cloud based motion tracking of small joint segments: accuracy and reliability evaluation against a high-precision robotic system[J]. Biomedical Signal Processing and Control, 2026, 112: 108625.",
+      "citation": "Jie-Wen Li, Hu Luo, Xin Ma, Wen-Ming Chen. Dynamic point-cloud based motion tracking of small joint segments: accuracy and reliability evaluation against a high-precision robotic system. Biomedical Signal Processing and Control, vol. 112, Part D, Art. no. 108625, Feb. 2026. doi: 10.1016/j.bspc.2025.108625.",
       "doi": "10.1016/j.bspc.2025.108625",
       "selected": true,
       "authors": "Jie-Wen Li, Hu Luo, Xin Ma, Wen-Ming Chen",
-      "display_venue": "Biomedical Signal Processing and Control · 112, 108625 · 2026",
+      "display_venue": "Biomedical Signal Processing and Control · 112, Part D, 108625 · 2026",
       "first_author": false,
       "author_position": 2,
       "author_role": "second",
@@ -398,14 +489,32 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
+        "published_date": "2026-02",
+        "volume": "112",
         "issue": "",
         "pages": "",
-        "article_number": ""
+        "article_number": "108625",
+        "part": "D"
       },
       "title_zh": "基于动态点云的小关节节段运动追踪：以高精度机器人系统为参照的准确性与可靠性评估",
-      "image_caption_zh": "以机器人为参照的点云运动追踪"
+      "image_caption_zh": "以机器人为参照的点云运动追踪",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1016/j.bspc.2025.108625",
+        "additional_source_url": "https://www.sciencedirect.com/science/article/pii/S174680942501136X",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "article_number",
+          "part"
+        ]
+      }
     },
     {
       "id": 6,
@@ -413,7 +522,7 @@
       "venue": "Quantitative Imaging in Medicine and Surgery",
       "year": 2024,
       "status": "Published",
-      "citation": "Yuanjun Teng, Hu Luo, Yifan Cai, Sixian Li, Jian Yu, Kangrui Zhang, Fan Lu, Wen-Ming Chen, Xu Wang, Xin Ma. Quantitative analysis of sagittal curvatures of the tibial plafond by computed tomography[J]. Quantitative Imaging in Medicine and Surgery, 2024, 14(7): 4913-4922.",
+      "citation": "Yuanjun Teng, Hu Luo, Yifan Cai, Sixian Li, Jian Yu, Kangrui Zhang, Fan Lu, Wen-Ming Chen, Xu Wang, Xin Ma. Quantitative analysis of sagittal curvatures of the tibial plafond by computed tomography. Quantitative Imaging in Medicine and Surgery, vol. 14, no. 7, pp. 4913–4922, Jul. 2024. doi: 10.21037/qims-23-1807.",
       "doi": "10.21037/qims-23-1807",
       "selected": true,
       "authors": "Yuanjun Teng, Hu Luo, Yifan Cai, Sixian Li, Jian Yu, Kangrui Zhang, Fan Lu, Wen-Ming Chen, Xu Wang, Xin Ma",
@@ -444,29 +553,47 @@
           "Preprint",
           "In preparation"
         ],
-        "accepted_date": "",
-        "published_date": "",
-        "volume": "",
-        "issue": "",
-        "pages": "",
-        "article_number": ""
+        "accepted_date": "2024-05-20",
+        "published_date": "2024-07-01",
+        "volume": "14",
+        "issue": "7",
+        "pages": "4913–4922",
+        "article_number": "",
+        "online_date": "2024-06-07"
       },
       "title_zh": "基于计算机断层扫描的胫骨穹隆矢状面曲率定量分析",
-      "image_caption_zh": "胫骨穹隆形态的定量测量"
+      "image_caption_zh": "胫骨穹隆形态的定量测量",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.21037/qims-23-1807",
+        "additional_source_url": "https://pubmed.ncbi.nlm.nih.gov/39022274/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "issue",
+          "pages"
+        ]
+      }
     },
     {
       "id": 10,
       "title": "Seeing Touch from Motion: A Unified Modality-Aware Visuo-Tactile Policy with Tactile Motion Correlation",
-      "venue": "ECCV 2026",
+      "venue": "Computer Vision – ECCV 2026",
       "year": 2026,
       "status": "Published",
-      "citation": "Shengqi Xu, Guojin Zhong, Yang Liu, Fanjie Wang, Hu Luo, Hanyu Zhou, Weiyao Zhang, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang. Seeing Touch from Motion: A Unified Modality-Aware Visuo-Tactile Policy with Tactile Motion Correlation. European Conference on Computer Vision (ECCV 2026).",
-      "doi": "",
+      "citation": "Shengqi Xu, Yang Liu, Guojin Zhong, Fanjie Wang, Hu Luo, Hanyu Zhou, Weiyao Zhang, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang. Seeing Touch from Motion: A Unified Modality-Aware Visuo-Tactile Policy with Tactile Motion Correlation. Computer Vision – ECCV 2026, Lecture Notes in Computer Science, vol. 17073, Springer, Cham, pp. 251–269, 2026. doi: 10.1007/978-3-032-37138-6_14.",
+      "doi": "10.1007/978-3-032-37138-6_14",
       "selected": true,
-      "url": "https://arxiv.org/abs/2606.29941",
+      "url": "https://doi.org/10.1007/978-3-032-37138-6_14",
       "project_url": "https://shengqi77.github.io/Seeing-Touch-from-Motion/",
-      "authors": "Shengqi Xu, Guojin Zhong, Yang Liu, Fanjie Wang, Hu Luo, Hanyu Zhou, Weiyao Zhang, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang",
-      "display_venue": "European Conference on Computer Vision (ECCV) · 2026",
+      "authors": "Shengqi Xu, Yang Liu, Guojin Zhong, Fanjie Wang, Hu Luo, Hanyu Zhou, Weiyao Zhang, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang",
+      "display_venue": "European Conference on Computer Vision (ECCV) · LNCS 17073, 251–269 · 2026",
       "first_author": false,
       "author_position": 5,
       "author_role": "other",
@@ -481,7 +608,7 @@
       "image_asset_url": "https://shengqi77.github.io/Seeing-Touch-from-Motion/static/images/method.png",
       "image_kind": "representative_core_figure",
       "image_license": "Not verified; public access does not establish republication permission.",
-      "image_attribution": "Shengqi Xu, Guojin Zhong, Yang Liu, Fanjie Wang, Hu Luo, Hanyu Zhou, Weiyao Zhang, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang. Seeing Touch from Motion: A Unified Modality-Aware Visuo-Tactile Policy with Tactile Motion Correlation. Source: https://shengqi77.github.io/Seeing-Touch-from-Motion/",
+      "image_attribution": "Shengqi Xu, Yang Liu, Guojin Zhong, Fanjie Wang, Hu Luo, Hanyu Zhou, Weiyao Zhang, Ziyi Ye, Zuxuan Wu, Yu-Gang Jiang. Seeing Touch from Motion: A Unified Modality-Aware Visuo-Tactile Policy with Tactile Motion Correlation. Source: https://shengqi77.github.io/Seeing-Touch-from-Motion/",
       "publication_options": {
         "status_choices": [
           "Published",
@@ -492,28 +619,46 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
+        "published_date": "2026-10-03",
+        "volume": "17073",
         "issue": "",
-        "pages": "",
-        "article_number": ""
+        "pages": "251–269",
+        "article_number": "",
+        "series": "Lecture Notes in Computer Science",
+        "conference_year": 2026
       },
       "title_zh": "Seeing Touch from Motion：基于触觉运动关联的统一模态感知视触觉策略",
-      "image_caption_zh": "面向视触觉策略学习的触觉运动关联"
+      "image_caption_zh": "面向视触觉策略学习的触觉运动关联",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1007/978-3-032-37138-6_14",
+        "additional_source_url": "https://link.springer.com/chapter/10.1007/978-3-032-37138-6_14",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "pages"
+        ]
+      }
     },
     {
       "id": 8,
       "title": "OCRA: Object-Centric Learning with 3D and Tactile Priors for Human-to-Robot Action Transfer",
-      "venue": "ICRA 2026",
+      "venue": "2026 IEEE International Conference on Robotics and Automation (ICRA)",
       "year": 2026,
       "status": "Published",
-      "citation": "Kuanning Wang, Ke Fan, Yuqian Fu, Siyu Lin, Hu Luo, Daniel Seita, Yanwei Fu, Yu-Gang Jiang, Xiangyang Xue. (2026). OCRA: Object-Centric Learning with 3D and Tactile Priors for Human-to-Robot Action Transfer. International Conference on Robotics and Automation (ICRA 2026). IEEE, 2026.",
-      "doi": "",
+      "citation": "Kuanning Wang, Ke Fan, Yuqian Fu, Siyu Lin, Hu Luo, Daniel Seita, Yanwei Fu, Yu-Gang Jiang, Xiangyang Xue. OCRA: Object-Centric Learning with 3D and Tactile Priors for Human-to-Robot Action Transfer. 2026 IEEE International Conference on Robotics and Automation (ICRA), Vienna, Austria, pp. 21656–21663, 2026. doi: 10.1109/ICRA57385.2026.11696205.",
+      "doi": "10.1109/ICRA57385.2026.11696205",
       "selected": true,
-      "url": "https://arxiv.org/abs/2603.14401",
+      "url": "https://doi.org/10.1109/ICRA57385.2026.11696205",
       "project_url": "https://sressers.github.io/OCRA/",
       "authors": "Kuanning Wang, Ke Fan, Yuqian Fu, Siyu Lin, Hu Luo, Daniel Seita, Yanwei Fu, Yu-Gang Jiang, Xiangyang Xue",
-      "display_venue": "IEEE International Conference on Robotics and Automation (ICRA) · 2026",
+      "display_venue": "IEEE International Conference on Robotics and Automation (ICRA) · 21656–21663 · 2026",
       "first_author": false,
       "author_position": 5,
       "author_role": "other",
@@ -539,26 +684,45 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
+        "published_date": "2026-06",
         "volume": "",
         "issue": "",
-        "pages": "",
-        "article_number": ""
+        "pages": "21656–21663",
+        "article_number": "",
+        "conference_location": "Vienna, Austria",
+        "conference_year": 2026
       },
       "title_zh": "OCRA：融合三维与触觉先验的物体中心学习，实现人到机器人的动作迁移",
-      "image_caption_zh": "融合三维与触觉先验的物体中心学习"
+      "image_caption_zh": "融合三维与触觉先验的物体中心学习",
+      "ieee_document_id": "11696205",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/ICRA57385.2026.11696205",
+        "additional_source_url": "https://ieeexplore.ieee.org/document/11696205/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "pages",
+          "ieee_document_id"
+        ]
+      }
     },
     {
       "id": 9,
-      "title": "A Bio-inspired Ankle-Foot Prosthesis with Tactile Sensing Capability to Facilitate Reflex Control of Toe-Gripping Function during Unexpected Perturbations",
+      "title": "A Bio-Inspired Ankle-Foot Prosthesis With Tactile Sensing Capability to Facilitate Reflex Control of Toe-Gripping Function During Unexpected Perturbations",
       "venue": "IEEE Transactions on Medical Robotics and Bionics",
       "year": 2026,
       "status": "Published",
-      "citation": "Yangyang Xu, Yuxin Ma, Ji Huang, Hu Luo, Qingjun Nong, Xiang Geng, Xin Ma, Wen-Ming Chen. A Bio-inspired Ankle-Foot Prosthesis with Tactile Sensing Capability to Facilitate Reflex Control of Toe-Gripping Function during Unexpected Perturbations[J]. IEEE Transactions on Medical Robotics and Bionics, 2026.",
+      "citation": "Yangyang Xu, Yuxin Ma, Ji Huang, Hu Luo, Qingjun Nong, Xiang Geng, Xin Ma, Wen-Ming Chen. A Bio-Inspired Ankle-Foot Prosthesis With Tactile Sensing Capability to Facilitate Reflex Control of Toe-Gripping Function During Unexpected Perturbations. IEEE Transactions on Medical Robotics and Bionics, vol. 8, no. 3, pp. 1311–1322, Aug. 2026. doi: 10.1109/TMRB.2026.3712803.",
       "doi": "10.1109/TMRB.2026.3712803",
       "selected": true,
       "authors": "Yangyang Xu, Yuxin Ma, Ji Huang, Hu Luo, Qingjun Nong, Xiang Geng, Xin Ma, Wen-Ming Chen",
-      "display_venue": "IEEE Transactions on Medical Robotics and Bionics · 2026",
+      "display_venue": "IEEE Transactions on Medical Robotics and Bionics · 8(3), 1311–1322 · 2026",
       "first_author": false,
       "author_position": 4,
       "author_role": "other",
@@ -586,14 +750,33 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
-        "volume": "",
-        "issue": "",
-        "pages": "",
+        "published_date": "2026-08",
+        "volume": "8",
+        "issue": "3",
+        "pages": "1311–1322",
         "article_number": ""
       },
       "title_zh": "具备触觉感知能力的仿生踝足假肢：应对突发扰动的足趾抓握反射控制",
-      "image_caption_zh": "用于假肢足趾反射控制的触觉反馈"
+      "image_caption_zh": "用于假肢足趾反射控制的触觉反馈",
+      "ieee_document_id": "11606480",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/TMRB.2026.3712803",
+        "additional_source_url": "https://ieeexplore.ieee.org/document/11606480/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "volume",
+          "issue",
+          "pages",
+          "ieee_document_id"
+        ]
+      }
     },
     {
       "id": 13,
@@ -714,13 +897,13 @@
       "id": 11,
       "title": "AI-Informed Multidimensional Force Sensing with Wearable Edge Computing for Personalized Gait Recognition and Regional Load Monitoring",
       "venue": "IEEE Journal of Biomedical and Health Informatics",
-      "year": null,
-      "status": "Accepted",
-      "citation": "Hu Luo, Zesheng Wang, Yuxin Ma, Fanjie Wang, Qiuhui Huang, Jiewen Li, Xin Ma, Wen-Ming Chen. AI-Informed Multidimensional Force Sensing with Wearable Edge Computing for Personalized Gait Recognition and Regional Load Monitoring. IEEE Journal of Biomedical and Health Informatics. (Accepted) doi: 10.1109/JBHI.2026.3767094.",
+      "year": 2026,
+      "status": "Published",
+      "citation": "Hu Luo, Zesheng Wang, Yuxin Ma, Fanjie Wang, Qiuhui Huang, Jiewen Li, Xin Ma, Wen-Ming Chen. AI-Informed Multidimensional Force Sensing with Wearable Edge Computing for Personalized Gait Recognition and Regional Load Monitoring. IEEE Journal of Biomedical and Health Informatics, early access, Dec. 23, 2026. doi: 10.1109/JBHI.2026.3767094.",
       "doi": "10.1109/JBHI.2026.3767094",
       "selected": true,
       "authors": "Hu Luo, Zesheng Wang, Yuxin Ma, Fanjie Wang, Qiuhui Huang, Jiewen Li, Xin Ma, Wen-Ming Chen",
-      "display_venue": "IEEE Journal of Biomedical and Health Informatics",
+      "display_venue": "IEEE Journal of Biomedical and Health Informatics · Early Access · 23 Dec 2026",
       "summary": "We paired in-shoe tactile sensors with a waist-worn processor to track normal and shear forces under each forefoot and distinguish seven gait patterns. Across six participants, models trained on each wearer’s earlier recordings averaged 93.28% accuracy on that wearer’s later recordings.",
       "first_author": true,
       "author_position": 1,
@@ -738,7 +921,7 @@
       "image_asset_url": "",
       "image_kind": "author_provided",
       "image_license": "",
-      "image_attribution": "Hu Luo, Zesheng Wang, Yuxin Ma, Fanjie Wang, Qiuhui Huang, Jiewen Li, Xin Ma, Wen-Ming Chen. Figure supplied by Hu Luo for the accepted IEEE JBHI article.",
+      "image_attribution": "Hu Luo, Zesheng Wang, Yuxin Ma, Fanjie Wang, Qiuhui Huang, Jiewen Li, Xin Ma, Wen-Ming Chen. Figure supplied by Hu Luo for the IEEE JBHI article.",
       "publication_options": {
         "status_choices": [
           "Published",
@@ -749,15 +932,36 @@
           "In preparation"
         ],
         "accepted_date": "",
-        "published_date": "",
+        "published_date": "2026-12-23",
         "volume": "",
         "issue": "",
         "pages": "",
-        "article_number": ""
+        "article_number": "",
+        "online_date": "2026-12-23",
+        "publication_stage": "Early Access",
+        "online_pages": "1–18"
       },
       "title_zh": "结合可穿戴边缘计算的人工智能辅助多维力感知技术用于个性化步态识别与局部载荷监测",
       "summary_zh": "结合双足鞋内触觉传感器和腰戴式处理器，监测双侧前足的法向力与剪切力。在六名参与者各自后期采集的数据上，个性化模型识别七种步态的平均准确率为 93.28%。",
-      "expertise_zh": "可穿戴感知 · 步态识别 · 边缘计算"
+      "expertise_zh": "可穿戴感知 · 步态识别 · 边缘计算",
+      "ieee_document_id": "11865071",
+      "metadata_verification": {
+        "checked_on": "2026-12-24",
+        "source_url": "https://api.crossref.org/works/10.1109/JBHI.2026.3767094",
+        "additional_source_url": "https://pubmed.ncbi.nlm.nih.gov/43232881/",
+        "verified_fields": [
+          "title",
+          "authors",
+          "venue",
+          "year",
+          "doi",
+          "status",
+          "published_date",
+          "ieee_document_id",
+          "publication_stage",
+          "online_date"
+        ]
+      }
     },
     {
       "id": 14,
@@ -1011,7 +1215,8 @@
         "pages": "",
         "article_number": ""
       },
-      "title_zh": "GroundHand：以高精度手部标注重构第一视角操作数据采集"
+      "title_zh": "GroundHand：以高精度手部标注重构第一视角操作数据采集",
+      "hidden": true
     }
   ],
   "patents": [
