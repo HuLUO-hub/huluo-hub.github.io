@@ -58,7 +58,8 @@
   "display": {
     "initial_items": 10,
     "publications_initial_items": 5,
-    "patents_initial_items": 5
+    "patents_initial_items": 5,
+    "awards_initial_items": 11
   },
   "education": [
     {
@@ -1464,7 +1465,9 @@
     "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.",
     "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, Sanya, China, Jul. 2024.",
     "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.",
-    "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023."
+    "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023.",
+    "“Key Technologies for Visuotactile Measurement of Multidimensional Plantar Interaction Forces” — Interdisciplinary Medical Innovation for New Quality Productive Forces, 4th Conference on Innovation in Medicine, Engineering and AI, Beijing, China, Nov. 2026.",
+    "“Wearable Technology for Multidimensional Plantar Force Sensing and Intelligent Gait Recognition” — Interdisciplinary Medical Innovation for New Quality Productive Forces, 4th Conference on Innovation in Medicine, Engineering and AI, Beijing, China, Nov. 2026."
   ],
   "publication_order": [
     11,
@@ -1695,6 +1698,8 @@
     "Outstanding Oral Presentation Award, Shanghai International Conference on Biomechanics in Human Movement and Clinical Translation, Shanghai, China, Jul. 2026.": "上海人体运动生物力学与临床转化国际会议优秀口头报告奖 · 中国上海 · 2026.07",
     "Second Prize, The 9th National Biomedical Engineering Innovation Design Competition for University Students, Sanya, China, Jul. 2024.": "第九届全国大学生生物医学工程创新设计竞赛二等奖 · 中国三亚 · 2024.07",
     "Bronze Medal, 2023 University Invention Selection Competition, Shanghai, China, Jun. 2023.": "2023 年高校发明选拔赛铜奖 · 中国上海 · 2023.06",
-    "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023.": "2023 年秋季上海市研究生医工交叉学术论坛优秀论文一等奖 · 中国上海 · 2023.09"
+    "First Prize for Outstanding Paper, 2023 Autumn Shanghai Graduate Forum on Medicine–Engineering Interdisciplinary Research, Shanghai, China, Sep. 2023.": "2023 年秋季上海市研究生医工交叉学术论坛优秀论文一等奖 · 中国上海 · 2023.09",
+    "“Key Technologies for Visuotactile Measurement of Multidimensional Plantar Interaction Forces” — Interdisciplinary Medical Innovation for New Quality Productive Forces, 4th Conference on Innovation in Medicine, Engineering and AI, Beijing, China, Nov. 2026.": "《基于视触觉的足底多维交互力测量关键技术》入选第四届医工智融创新发展大会（2026）“医学交叉融合新质生产力创新成果” · 中国北京 · 2026.11",
+    "“Wearable Technology for Multidimensional Plantar Force Sensing and Intelligent Gait Recognition” — Interdisciplinary Medical Innovation for New Quality Productive Forces, 4th Conference on Innovation in Medicine, Engineering and AI, Beijing, China, Nov. 2026.": "《可穿戴足底多维力感知与步态智能识别技术》入选第四届医工智融创新发展大会（2026）“医学交叉融合新质生产力创新成果” · 中国北京 · 2026.11"
   }
 }
